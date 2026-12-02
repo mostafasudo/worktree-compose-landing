@@ -5,7 +5,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { CLAUDE_MCP_ADD, COMMANDS, INSTALL, MCP_TOOLS } from "../src/app/lib/content.ts";
-import { MCP_NAME, SITE, buildLlmsFullTxt, buildLlmsTxt } from "../src/app/lib/llms.ts";
+import { DOCS, MCP_NAME, SITE, buildLlmsFullTxt, buildLlmsTxt } from "../src/app/lib/llms.ts";
 
 const llms = buildLlmsTxt({
   install: INSTALL,
@@ -43,11 +43,13 @@ test("every link is absolute, so it works wherever the file is read", () => {
   assert.ok(links.includes(`${SITE}/llms-full.txt`));
 });
 
-test("llms-full.txt drops the README's centered HTML header but keeps the docs", () => {
-  const readme = `<div align="center">\n\n<img src="logo.jpg" />\n\n# worktree-compose\n\n</div>\n\n\`\`\`bash\nnpm install -g worktree-compose\n\`\`\`\n\n## Why wtc?\n\nText.\n`;
-  const full = buildLlmsFullTxt(readme);
+test("llms-full.txt is the docs under one H1, citing where they come from", () => {
+  const docs = `# worktree-compose documentation\n\nThe full reference.\n\n\`\`\`bash\nnpm install -g worktree-compose\n\`\`\`\n\n## Why wtc?\n\nText.\n`;
+  const full = buildLlmsFullTxt(docs);
   assert.ok(full.startsWith("# worktree-compose (`wtc`)\n"));
-  assert.doesNotMatch(full, /<div|<img/);
+  assert.equal(full.split("\n").filter((l) => l.startsWith("# ")).length, 1);
+  assert.ok(full.includes(DOCS), "cites the docs page");
+  assert.match(full, /The full reference\./);
   assert.match(full, /## Why wtc\?\n\nText\./);
   assert.match(full, /npm install -g worktree-compose/);
 });

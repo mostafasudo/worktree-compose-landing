@@ -667,8 +667,8 @@ export default function Home() {
               <h3>Project</h3>
               <ul>
                 <li>
-                  <a href={`${REPO}#readme`} target="_blank" rel="noopener noreferrer">
-                    README
+                  <a href={`${REPO}/blob/main/docs/README.md`} target="_blank" rel="noopener noreferrer">
+                    Docs
                   </a>
                 </li>
                 <li>

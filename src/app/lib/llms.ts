@@ -8,7 +8,8 @@ import type { Command } from "./content";
 export const SITE = "https://www.worktree-compose.com";
 export const REPO = "https://github.com/mostafasudo/worktree-compose";
 const RAW = "https://raw.githubusercontent.com/mostafasudo/worktree-compose/main";
-export const README_RAW = `${RAW}/README.md`;
+export const DOCS = `${REPO}/blob/main/docs/README.md`;
+export const DOCS_RAW = `${RAW}/docs/README.md`;
 export const MCP_NAME = "io.github.mostafasudo/worktree-compose";
 
 export const SUMMARY =
@@ -43,8 +44,8 @@ wtc stop .      # pause; containers and data are kept
 
 ## Docs
 
-- [README](${README_RAW}): the full documentation: port allocation, runtime remapping, env files, monorepos, configuration, engines, troubleshooting
-- [Full documentation in one file](${SITE}/llms-full.txt): the README as plain markdown
+- [Documentation](${DOCS_RAW}): every command and flag, port allocation, runtime remapping, env files, monorepos, configuration, engines, troubleshooting
+- [Full documentation in one file](${SITE}/llms-full.txt): the same documentation as plain markdown
 - [Agent skill](${SITE}/SKILL.md): SKILL.md that teaches a coding agent the wtc workflow; \`wtc skill --install\` installs it for Claude Code
 - [Changelog](${RAW}/CHANGELOG.md)
 
@@ -66,14 +67,14 @@ ${commands.map((c) => `- \`${usage(c)}\`: ${c.desc}`).join("\n")}
 `;
 }
 
-/** The README as one markdown file, with its centered HTML header turned into plain markdown. */
-export function buildLlmsFullTxt(readme: string): string {
-  const body = readme.replace(/^\s*<div align="center">[\s\S]*?<\/div>\s*/, "");
+/** The full documentation as one markdown file, under this file's own title and summary. */
+export function buildLlmsFullTxt(docs: string): string {
+  const body = docs.replace(/^# .*\n+/, "");
   return `# worktree-compose (\`wtc\`)
 
 > ${SUMMARY}
 
-Source: ${REPO} (README on the main branch). Short index: ${SITE}/llms.txt
+Source: ${DOCS} (main branch). Short index: ${SITE}/llms.txt
 
 ${body}`;
 }
