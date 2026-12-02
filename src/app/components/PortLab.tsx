@@ -148,8 +148,9 @@ export function PortLab() {
           : !valid
             ? "That default cannot be shifted into the valid range (1024 to 65535); wtc stops with an error naming the port. "
             : ""}
-        Defaults that sit close together, like mocks on 8081 to 8086, can collide between worktrees at
-        stride 1. wtc warns when it sees that and recommends the smallest portStride that keeps them apart.
+        This is where a port starts. When it is taken, by another worktree, another repo&apos;s stack or
+        anything else on your machine, wtc takes the next free one. The stack then keeps its ports across
+        restarts.
       </p>
     </div>
   );

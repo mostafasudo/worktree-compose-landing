@@ -20,20 +20,29 @@ const i = (n: number) => ({ ["--i" as string]: n }) as CSSProperties;
 
 const CONFIG_KEYS: { key: string; desc: ReactNode }[] = [
   {
-    key: "envFile",
+    key: "services",
     desc: (
       <>
-        The env file to copy from main and inject into, at the root and in each selected workspace. Defaults
-        to <code>.env</code>. Per run: <code>--env</code>.
+        The services <code>wtc start</code> brings up by default, with whatever they depend on, instead of the
+        whole stack. Per worktree: <code>--service</code>, repeatable.
       </>
     ),
   },
   {
-    key: "workspaces",
+    key: "shared",
     desc: (
       <>
-        Monorepo packages that also get their env file copied and injected, by package name, directory or
-        path. Per run: <code>--workspace</code>, repeatable.
+        Heavy services a worktree stack does not run itself, such as search or a queue. It reaches the one
+        in your main checkout under the same name. What such a service stores is shared too.
+      </>
+    ),
+  },
+  {
+    key: "seedVolumes",
+    desc: (
+      <>
+        Volumes copied from your main checkout&apos;s stack the first time a worktree&apos;s stack starts, so
+        it begins with the same database and caches. Per run: <code>--seed</code>.
       </>
     ),
   },
@@ -42,22 +51,57 @@ const CONFIG_KEYS: { key: string; desc: ReactNode }[] = [
     desc: (
       <>
         Extra variables for the root env file, with <code>{"${VAR}"}</code> filled in from that
-        worktree&apos;s ports. A URL with a port in it, like <code>DATABASE_URL</code>, goes here. Keys that
-        already exist are rewritten in place; new ones go in the wtc block.
+        worktree&apos;s ports. A hardcoded port goes by <code>WTC_&lt;SERVICE&gt;_PORT</code>. A{" "}
+        <code>localhost</code> URL follows the ports without this.
       </>
     ),
   },
   {
-    key: "workspaceEnvOverrides",
-    desc: <>The same, for one workspace&apos;s env file.</>,
+    key: "envFile",
+    desc: (
+      <>
+        The env file to copy from main and inject into, at the root and in each selected workspace. Defaults
+        to <code>.env</code>. Per run: <code>--env</code>. A file your branch tracks is never written: its
+        values go to <code>&lt;file&gt;.local</code>.
+      </>
+    ),
+  },
+  {
+    key: "workspaces",
+    desc: (
+      <>
+        Monorepo packages that also get their env file copied and injected, by package name, directory or
+        path. Per run: <code>--workspace</code>, repeatable. <code>workspaceEnvOverrides</code> adds
+        variables for one of them.
+      </>
+    ),
+  },
+  {
+    key: "composeFile",
+    desc: (
+      <>
+        A compose file that is not at the repo root, or several to merge, like{" "}
+        <code>-f a.yml -f b.yml</code>.
+      </>
+    ),
+  },
+  {
+    key: "ports",
+    desc: (
+      <>
+        Ports for processes you run outside compose, such as a dev server on the host. Each worktree gets
+        its own value in its env file.
+      </>
+    ),
   },
   {
     key: "sync",
-    desc: <>Gitignored or generated files Docker needs, copied from main on every start: generated clients, local certificates.</>,
-  },
-  {
-    key: "portStride",
-    desc: <>Spacing between worktrees&apos; ports, 1 by default. Raise it when default ports sit close together.</>,
+    desc: (
+      <>
+        Extra files copied from main on every start. Untracked files your compose file mounts, like local
+        certificates, are copied without it.
+      </>
+    ),
   },
   {
     key: "composeCommand",
@@ -71,19 +115,16 @@ const CONFIG_KEYS: { key: string; desc: ReactNode }[] = [
 ];
 
 const WTCRC = `{
+  "services": ["backend", "frontend"],
+  "shared": ["elasticsearch"],
+  "seedVolumes": ["postgres_data"],
+  "envOverrides": {
+    "PUBLIC_URL": "https://localhost:\${WTC_NGINX_PORT}"
+  },
   "envFile": ".env.development",
   "workspaces": ["server", "homepage"],
-  "envOverrides": {
-    "DATABASE_URL": "postgresql://app:app@localhost:\${POSTGRES_PORT}/app"
-  },
-  "workspaceEnvOverrides": {
-    "homepage": {
-      "VITE_API_URL": "http://localhost:\${BACKEND_PORT}"
-    }
-  },
-  "sync": [".generated/prisma-client", "local-certs/"],
-  "portStride": 100,
-  "composeCommand": "podman compose"
+  "ports": { "PORT": 3000 },
+  "sync": [".generated/prisma-client"]
 }`;
 
 const COMPOSE = `services:
@@ -101,6 +142,7 @@ const COMPOSE = `services:
       - "\${FRONTEND_PORT:-5173}:5173"`;
 
 const ENV_BLOCK = `NODE_ENV=development
+DATABASE_URL=postgresql://app:app@localhost:25435/app
 
 # --- wtc port overrides ---
 COMPOSE_PROJECT_NAME=myapp-wt-1-feature-auth
@@ -297,13 +339,9 @@ export default function Home() {
               <code>docker compose -p</code> only renames the project. You would still pick free ports, edit every
               worktree&apos;s <code>.env</code>, copy compose files across and tear it all down by hand.{" "}
               <strong className="c-ink" style={{ fontWeight: 500 }}>
-                wtc does each of those for you.
+                wtc does each of those for you,
               </strong>{" "}
-              A URL with the port inside it, like that <code>DATABASE_URL</code>, takes{" "}
-              <a href="#config" className="link">
-                one line of config
-              </a>
-              .
+              down to a URL with the port inside it, like that <code>DATABASE_URL</code>.
             </p>
           </div>
         </section>
@@ -333,8 +371,8 @@ export default function Home() {
             <div className="prose" data-reveal style={i(1)}>
               <p>
                 wtc gives each worktree its own host ports, whether they are written as{" "}
-                <code>{"${VAR:-default}"}</code> or hardcoded. Pick a service, a worktree and a stride, or type your
-                own port, and check the arithmetic.
+                <code>{"${VAR:-default}"}</code> or hardcoded, and the stack keeps them. Pick a service, a worktree
+                and a stride, or type your own port, and see where its port starts.
               </p>
             </div>
           </div>
@@ -363,9 +401,9 @@ export default function Home() {
               </div>
               <div className="response" data-reveal style={i(2)}>
                 <p className="response-note">
-                  Main still gets 5434, 8000 and 5173. A variable also lands in the worktree&apos;s env file, where a{" "}
-                  <code>DATABASE_URL</code> can use it. A hardcoded port moves per worktree through a compose override
-                  wtc writes, and your file stays as it is (Docker Compose 2.24.4 or newer):
+                  Main still gets 5434, 8000 and 5173. A variable also lands in the worktree&apos;s env file. A
+                  hardcoded port, a fixed <code>container_name</code> or a pinned subnet moves per worktree through
+                  a compose override wtc writes, and your file stays as it is (Docker Compose 2.24.4 or newer):
                 </p>
                 <div className="panel">
                   <pre>
@@ -375,8 +413,8 @@ export default function Home() {
                         file is unchanged): nginx 8080:80.
                       </Ln>
                       <Ln ind={4}>
-                        {"  "}To use one in env values, give it a variable, e.g.{" "}
-                        <span className="c-str">&quot;{"${NGINX_PORT:-8080}"}:80&quot;</span>
+                        {"  "}In env values each goes by a generated name, e.g.{" "}
+                        <span className="c-str">{"${WTC_NGINX_PORT}"}</span>
                       </Ln>
                     </code>
                   </pre>
@@ -405,11 +443,12 @@ export default function Home() {
               </div>
               <div className="response" data-reveal style={i(2)}>
                 <p className="response-note">
-                  wtc copies the env file from main, writes the worktree&apos;s ports into it and runs compose up.
-                  Keys main already has, like <code>POSTGRES_PORT</code>, are rewritten in place; new ones go in a
-                  marked block. The copy is made fresh on every start, so edits made only in the worktree&apos;s env
-                  file are replaced: keep lasting values in main&apos;s, or in <code>envOverrides</code> when they
-                  come from a port.
+                  wtc copies the env file from main, writes the worktree&apos;s ports into it, points{" "}
+                  <code>localhost</code> URLs at them and runs compose up. Untracked files the compose file mounts,
+                  like local certificates, come along. Keys main already has are rewritten in place; new ones go
+                  in a marked block. The copy is made fresh on every start, so edits made only in the
+                  worktree&apos;s env file are replaced: keep lasting values in main&apos;s. A file your branch
+                  tracks is never changed, so <code>git status</code> shows your work and nothing of wtc&apos;s.
                 </p>
                 <div className="panel" data-ui>
                   <div className="panel-bar">
@@ -420,11 +459,12 @@ export default function Home() {
                   </pre>
                 </div>
                 <p className="response-note response-after">
-                  With <code>COMPOSE_PROJECT_NAME</code> (and, for remapped ports, <code>COMPOSE_FILE</code>) in{" "}
-                  <code>.env</code>, a plain <code>docker compose ps</code>,
-                  your Makefile and your own scripts in the worktree reach this stack without wtc. Compose reads
-                  no other env file on its own, so with a custom <code>envFile</code> like{" "}
-                  <code>.env.development</code>, add <code>--env-file .env.development</code>.
+                  <code>wtc exec</code>, <code>wtc logs</code> and <code>wtc compose</code> reach this stack from
+                  any directory. With <code>COMPOSE_PROJECT_NAME</code> (and, for remapped ports,{" "}
+                  <code>COMPOSE_FILE</code>) in <code>.env</code>, so does a plain <code>docker compose ps</code>{" "}
+                  from the worktree&apos;s root. Compose reads no other env file on its own, so with a custom{" "}
+                  <code>envFile</code> like <code>.env.development</code>, add{" "}
+                  <code>--env-file .env.development</code>.
                 </p>
               </div>
             </div>
@@ -467,9 +507,9 @@ export default function Home() {
               <div className="response response-wide" data-reveal style={i(2)}>
                 <p className="response-note">
                   Worktree 3 is still worktree 3, on the same ports, with the same containers and volumes. wtc
-                  records each worktree&apos;s index and Compose project name the first time it sees it, and the
-                  ports follow from the index. Delete a worktree without stopping it and <code>wtc list</code> shows
-                  it as <code>(removed)</code> until <code>wtc prune</code> tears its stack down.
+                  records each worktree&apos;s index, Compose project name and ports, and keeps them. Delete a
+                  worktree without stopping it and <code>wtc list</code> shows it as <code>(removed)</code> until{" "}
+                  <code>wtc prune</code> tears its stack down.
                 </p>
                 <div className="panel" data-ui>
                   <ListTable rows={LIST_AFTER} />
@@ -487,9 +527,10 @@ export default function Home() {
                 Agents run their own stacks
               </h2>
               <p data-reveal style={i(1)}>
-                <code>wtc mcp</code> is a built-in MCP server. Claude Code, Codex, Cursor or any MCP client can
-                start, list, promote and clean up worktree stacks itself, while you compare the results on their own
-                ports.
+                <code>wtc mcp</code> is a built-in MCP server. An agent working in a worktree can start its own
+                stack and wait until it is healthy, read its ports, run commands in its containers, read its logs
+                and remove it, in Claude Code, Codex, Cursor or any MCP client, while you compare the results on
+                their own ports.
               </p>
             </div>
             <div className="agents-grid">
@@ -505,9 +546,11 @@ export default function Home() {
                       {n < MCP_TOOLS.length - 2 ? ", " : n === MCP_TOOLS.length - 2 ? " and " : ""}
                     </span>
                   ))}{" "}
-                  take the same worktree indices and branch names as the commands. Like the commands,{" "}
-                  <code>wtc_clean</code> and <code>wtc_prune</code> delete volumes, and <code>wtc_clean</code> keeps
-                  worktrees with uncommitted work.
+                  act on the worktree the agent is in, or take the same indices and branch names as the commands.{" "}
+                  <code>wtc_start</code> returns when the stack is ready, or says which service is not and shows
+                  its logs. Like the commands, <code>wtc_down</code>, <code>wtc_clean</code> and{" "}
+                  <code>wtc_prune</code> delete volumes, and <code>wtc_clean</code> keeps worktrees with uncommitted
+                  work.
                 </p>
               </div>
               <div className="skill" id="skill">
@@ -559,11 +602,13 @@ export default function Home() {
               <div className="prose" data-reveal style={i(1)}>
                 <p>
                   Most repos need none. wtc reads <code>docker-compose.yml</code>, follows its{" "}
-                  <code>include:</code> files and syncs every Dockerfile a service builds. It finds the compose
-                  command on its own, for Docker Compose v2, for Podman through <code>podman compose</code> or{" "}
+                  <code>include:</code> files and copies the untracked files its services mount. It finds the
+                  compose command on its own, for Docker Compose v2, for Podman through <code>podman compose</code> or{" "}
                   <code>podman-compose</code>, and for Docker-compatible engines such as OrbStack and Colima. When a
                   project needs more, it goes in <code>.wtcrc.json</code> at the repo root, or a{" "}
-                  <code>&quot;wtc&quot;</code> key in <code>package.json</code>.
+                  <code>&quot;wtc&quot;</code> key in <code>package.json</code>. A heavy stack is where it pays:
+                  start only the services a branch needs, share the heavy ones with your main checkout, and seed a
+                  new stack&apos;s volumes from it.
                 </p>
                 <p>
                   In a monorepo the env files live next to each app. Name the file and the workspaces, and every
