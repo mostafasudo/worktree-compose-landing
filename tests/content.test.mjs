@@ -56,17 +56,26 @@ test("clean says it deletes volumes and points to stop for keeping data", () => 
   assert.match(clean.desc, /down -v/);
   assert.match(clean.desc, /deletes their volumes/);
   assert.match(clean.desc, /--keep-worktrees keeps the checkouts but still deletes the volumes/);
-  assert.match(clean.desc, /wtc stop/);
+  assert.match(clean.desc, /wtc stop --all/);
+  // One stack is removed with down, which says it deletes that stack's data.
+  assert.match(clean.desc, /wtc down/);
+  const down = COMMANDS.find((c) => c.name === "down");
+  assert.match(down.desc, /its data is deleted/);
+  assert.match(down.desc, /no other stack is touched/);
   assert.match(skill, /`(wtc )?clean` and `(wtc )?prune` delete volumes/);
 });
 
 test("SKILL.md documents every command and every MCP tool the page lists", () => {
   for (const c of COMMANDS) assert.ok(skill.includes(`\`wtc ${c.name}`), `wtc ${c.name}`);
+  // As the server registers them: every command but skill, mcp and the compose passthrough.
   assert.deepEqual(MCP_TOOLS, [
     "wtc_start",
     "wtc_stop",
     "wtc_restart",
+    "wtc_down",
     "wtc_list",
+    "wtc_exec",
+    "wtc_logs",
     "wtc_promote",
     "wtc_clean",
     "wtc_prune",
@@ -88,13 +97,39 @@ test("the env file is described as re-copied from main on every start", () => {
   assert.match(skill, /fresh from main/);
 });
 
-test("a URL with a port inside it is shown to need envOverrides", () => {
+test("a localhost URL is said to follow the worktree's ports without config", () => {
   const page = read("src/app/page.tsx");
-  assert.match(page, /"envOverrides": \{\n\s+"DATABASE_URL": "postgresql:\/\/app:app@localhost:\\\$\{POSTGRES_PORT\}\/app"/);
-  assert.match(skill, /"DATABASE_URL": "postgresql:\/\/app:app@localhost:\$\{POSTGRES_PORT\}\/app"/);
+  // wtc 2 rewrites localhost:<port> values itself: the page must not send people to envOverrides for that.
+  assert.doesNotMatch(page, /"DATABASE_URL": "postgresql:\/\/app:app@localhost:\\\$\{POSTGRES_PORT\}\/app"/);
+  assert.doesNotMatch(page, /one line of config/);
+  assert.match(page, /DATABASE_URL=postgresql:\/\/app:app@localhost:25435\/app/);
+  assert.match(page, /points\{" "\}\s+<code>localhost<\/code> URLs at them/);
+  assert.match(skill, /`localhost:<port>` values are pointed at the worktree's ports/);
 });
 
-test("wtc is not said to record ports (they follow from the index)", () => {
-  assert.doesNotMatch(read("src/app/page.tsx"), /index, ports and Compose/);
-  assert.doesNotMatch(skill, /index, ports and Compose/);
+test("a hardcoded port is named WTC_<SERVICE>_PORT wherever it is used in a value", () => {
+  const page = read("src/app/page.tsx");
+  assert.match(page, /\$\{WTC_NGINX_PORT\}/);
+  assert.doesNotMatch(page, /give it a variable/);
+  assert.match(skill, /`WTC_<SERVICE>_PORT`/);
+});
+
+test("wtc is said to record a stack's ports and keep them", () => {
+  const page = read("src/app/page.tsx");
+  assert.match(page, /index, Compose project name and ports, and keeps them/);
+  assert.doesNotMatch(page, /ports follow from the index/);
+  assert.match(skill, /Recorded per worktree in `\.git\/wtc\/state\.json` and kept/);
+  // No collision warning or stride advice any more: a taken port moves to the next free one.
+  for (const f of sources()) assert.doesNotMatch(read(f), /recommends the smallest portStride/, f);
+});
+
+test("the page says wtc never changes a tracked file, and the skill says how", () => {
+  assert.match(read("src/app/page.tsx"), /A file your branch\s+tracks is never changed/);
+  assert.match(skill, /Tracked files are never written/);
+});
+
+test("agents are told to use wtc exec, not docker exec with a container name", () => {
+  const exec = COMMANDS.find((c) => c.name === "exec");
+  assert.match(exec.desc, /docker exec web copied from a project's scripts reaches the main checkout's container/);
+  assert.match(skill, /Use `wtc exec` \/ `wtc logs` \/ `wtc compose`, not `docker exec <name>`/);
 });

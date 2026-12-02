@@ -30,21 +30,25 @@ export function buildLlmsTxt({ install, commands, mcpTools, claudeMcpAdd }: Inpu
 
 Install with \`${install}\`, then run \`wtc <command>\`. Never run \`npx wtc\`: an unrelated npm package is named \`wtc\`. Without a global install, use \`npx worktree-compose <command>\`.
 
-Use it when parallel worktrees of one repo fight over a single Docker Compose setup: port conflicts, a shared database or cache, colliding container names. Hardcoded host ports and \`container_name\` are remapped at runtime; the compose file is never edited. Works with Docker Compose v2, Podman, OrbStack and Colima. Requires Node.js 20 or newer. MIT licensed.
+Use it when parallel worktrees of one repo fight over a single Docker Compose setup: port conflicts, a shared database or cache, colliding container names. Hardcoded host ports, \`container_name\` and fixed subnets are remapped at runtime; the compose file and every other tracked file are never edited. Each stack keeps its host ports, untracked env files and bind-mounted certificates are copied into the worktree, and \`localhost:<port>\` env values follow the worktree's ports. Works with Docker Compose v2, Podman, OrbStack and Colima. Requires Node.js 20 or newer. MIT licensed.
 
-Everyday loop:
+Everyday loop, from inside a worktree (a command without a worktree acts on the one it runs in):
 
 \`\`\`bash
 git worktree add -b my-feature ../myapp-my-feature
 cd ../myapp-my-feature
-wtc start .     # sync infra files from main, inject ports, compose up -d --build
-wtc list        # status, URL and ports (--json for scripts and agents)
-wtc stop .      # pause; containers and data are kept
+wtc start --wait        # ports, env files, compose up -d --build; returns when every service is healthy
+wtc list . --json       # ports, URL, and each service's state and health
+wtc exec web bin/test   # a command in this worktree's own container
+wtc logs web --tail 50  # why a service fails
+wtc down                # remove this stack and its volumes
 \`\`\`
+
+Read a worktree's ports from \`wtc list\`, never from the compose file. Use \`wtc exec\` rather than \`docker exec <name>\`: container names in a project's scripts belong to the main checkout's stack.
 
 ## Docs
 
-- [Documentation](${DOCS_RAW}): every command and flag, port allocation, runtime remapping, env files, monorepos, configuration, engines, troubleshooting
+- [Documentation](${DOCS_RAW}): every command and flag, port allocation, runtime remapping, file sync, env files, heavy stacks (service selection, shared services, seeded volumes), monorepos, configuration, engines, troubleshooting
 - [Full documentation in one file](${SITE}/llms-full.txt): the same documentation as plain markdown
 - [Agent skill](${SITE}/SKILL.md): SKILL.md that teaches a coding agent the wtc workflow; \`wtc skill --install\` installs it for Claude Code
 - [Changelog](${RAW}/CHANGELOG.md)
