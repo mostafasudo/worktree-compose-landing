@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { REPO, SITE } from "./lib/llms";
 
 // JetBrains Mono is only used inside <pre>/<code>. taste-skill-ignore
 const FONTS = // taste-skill-ignore
@@ -22,6 +23,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   applicationName: "worktree-compose",
+  authors: [{ name: "mostafasudo", url: "https://github.com/mostafasudo" }],
+  creator: "mostafasudo",
   keywords: [
     "git worktree",
     "docker compose",
@@ -65,6 +68,44 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
+// schema.org data for search engines and AI assistants: what wtc is, what it
+// costs, what it needs and where to get it.
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE}/#website`,
+      url: `${SITE}/`,
+      name: "worktree-compose",
+      description: DESCRIPTION,
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${SITE}/#software`,
+      name: "worktree-compose",
+      alternateName: "wtc",
+      description: DESCRIPTION,
+      url: `${SITE}/`,
+      image: `${SITE}/wtc-poster.png`,
+      applicationCategory: "DeveloperApplication",
+      applicationSubCategory: "Command-line tool",
+      operatingSystem: "macOS, Linux",
+      softwareRequirements:
+        "Node.js 20 or newer, Git 2.17 or newer, Docker with Compose v2 or Podman",
+      downloadUrl: "https://www.npmjs.com/package/worktree-compose",
+      installUrl: "https://www.npmjs.com/package/worktree-compose",
+      license: "https://opensource.org/licenses/MIT",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      author: { "@type": "Person", name: "mostafasudo", url: "https://github.com/mostafasudo" },
+      sameAs: [REPO, "https://www.npmjs.com/package/worktree-compose"],
+    },
+  ],
+};
+// `<` escaped so the JSON can never close the script tag.
+const JSON_LD_HTML = JSON.stringify(JSON_LD).replace(/</g, "\\u003c");
+
 // Content is only hidden for entrance motion once this flag is set, and the
 // flag is withdrawn if the page script never takes over, so nothing stays
 // invisible when JavaScript is off or fails.
@@ -84,7 +125,10 @@ export default function RootLayout({
         <link rel="stylesheet" href={FONTS} />
         <link rel="stylesheet" href={BOX_GLYPHS} />
       </head>
-      <body>{children}</body>
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON_LD_HTML }} />
+        {children}
+      </body>
     </html>
   );
 }

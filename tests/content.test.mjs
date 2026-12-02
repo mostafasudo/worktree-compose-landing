@@ -35,6 +35,8 @@ test("nothing tells people to run `npx wtc` (an unrelated npm package is named w
   for (const f of sources()) {
     // DemoVideo.tsx explains why the old explainer is off the page.
     if (f.endsWith("DemoVideo.tsx")) continue;
+    // llms.ts warns against it; tests/llms.test.mjs checks the text it builds.
+    if (f.endsWith(path.join("lib", "llms.ts"))) continue;
     assert.doesNotMatch(read(f), /npx wtc/, f);
   }
   const mentions = skill.split("\n").filter((l) => l.includes("npx wtc"));
