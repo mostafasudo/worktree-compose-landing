@@ -5,15 +5,6 @@ import { REPO, SITE } from "./lib/llms";
 // JetBrains Mono is only used inside <pre>/<code>. taste-skill-ignore
 const FONTS = // taste-skill-ignore
   "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap";
-// Google's subsets of JetBrains Mono leave out box drawing (U+2500), so the
-// `wtc list` table fell back to Menlo or Consolas, whose advance differs and
-// broke the borders. `text=` fetches just those glyphs; it must be its own
-// request because `text=` applies to every family in a request.
-const BOX_GLYPHS = // taste-skill-ignore
-  "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&text=" +
-  encodeURIComponent("─│┌┐└┘├┤┬┴┼") +
-  "&display=swap";
-
 const TITLE = "worktree-compose (wtc): a Docker Compose stack per git worktree";
 const DESCRIPTION =
   "Zero-config Docker Compose isolation for git worktrees. wtc reads your docker-compose.yml and gives every worktree its own ports, containers and volumes, with stable identities, monorepo env files, Podman and OrbStack support, and an MCP server for AI agents.";
@@ -123,7 +114,6 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href={FONTS} />
-        <link rel="stylesheet" href={BOX_GLYPHS} />
       </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON_LD_HTML }} />

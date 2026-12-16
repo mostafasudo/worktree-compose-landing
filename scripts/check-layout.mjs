@@ -132,7 +132,7 @@ function pageChecks() {
   if (inst.closest(".install").getBoundingClientRect().right > W + 0.5)
     out.push("the install button runs past the viewport");
 
-  for (const pre of document.querySelectorAll(".panel pre:not(.boxes)")) {
+  for (const pre of document.querySelectorAll(".panel pre")) {
     if (pre.scrollWidth > pre.clientWidth + 1)
       out.push(`a code panel is clipped: "${pre.textContent.trim().slice(0, 40)}"`);
   }
@@ -140,38 +140,6 @@ function pageChecks() {
   for (const word of document.querySelectorAll(".panel pre .ln .nowrap")) {
     if (word.getClientRects().length > 1) out.push(`a command breaks inside "${word.textContent}"`);
   }
-  // 10px type is the floor; from about 810px wide every column fits.
-  if (W >= 810) {
-    for (const pre of document.querySelectorAll("pre.boxes")) {
-      if (pre.scrollWidth > pre.clientWidth + 1)
-        out.push(`a wtc list table is clipped by ${pre.scrollWidth - pre.clientWidth}px`);
-    }
-  }
-
-  // Round digits overshoot the baseline by ~0.009em; the clip box must clear it.
-  for (const box of document.querySelectorAll(".figure-box")) {
-    const digits = box.querySelector(".digits");
-    const mark = document.createElement("span");
-    mark.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
-    digits.appendChild(mark);
-    const baseline = mark.getBoundingClientRect().bottom;
-    mark.remove();
-    const size = parseFloat(getComputedStyle(box).fontSize);
-    const room = box.getBoundingClientRect().bottom - baseline;
-    if (room < 0.012 * size)
-      out.push(`port digits are clipped (${room.toFixed(1)}px below the baseline at ${size.toFixed(0)}px type)`);
-  }
-
-  const heading = document.getElementById("commands-h").getBoundingClientRect();
-  if (heading.height < 10) out.push("the Commands heading is not visible");
-
-  for (const d of document.querySelectorAll(".cmd-item:not(.is-open) .cmd-detail")) {
-    if (d.getAttribute("hidden") !== "until-found" || getComputedStyle(d).display === "none") {
-      out.push("a closed command description cannot be reached by find-in-page");
-      break;
-    }
-  }
-
   const cta = document.querySelector(".cta code");
   const lines = new Set([...cta.querySelectorAll(".nowrap")].map((s) => Math.round(s.getBoundingClientRect().top)));
   for (const part of cta.querySelectorAll(".nowrap")) {
@@ -182,30 +150,12 @@ function pageChecks() {
   return out;
 }
 
-/** Runs in the page: find-in-page fires beforematch, which must open the row. */
-async function beforematchOpens() {
-  const item = document.querySelector(".cmd-item:not(.is-open)");
-  item.querySelector(".cmd-detail").dispatchEvent(new Event("beforematch", { bubbles: true }));
-  await new Promise((r) => setTimeout(r, 50));
-  return item.querySelector(".cmd-row").getAttribute("aria-expanded") === "true";
-}
-
-/** Box-drawing characters must come from JetBrains Mono, not a fallback. */
-async function boxFonts(cdp) {
-  await cdp.send("DOM.enable");
-  await cdp.send("CSS.enable");
-  const { root } = await cdp.send("DOM.getDocument", { depth: -1 });
-  const { nodeId } = await cdp.send("DOM.querySelector", { nodeId: root.nodeId, selector: "pre.boxes code" });
-  const { fonts } = await cdp.send("CSS.getPlatformFontsForNode", { nodeId });
-  return fonts.map((f) => f.familyName);
-}
-
 async function screenshot(cdp, file) {
   // A beyond-viewport capture resizes the viewport, so pin everything sized
   // in viewport units to its current pixels first.
   // Then show every section as a reader who scrolled down would see it.
   await evaluate(cdp.send, async () => {
-    for (const el of document.querySelectorAll(".hero, .hero-title, .problem-inner, .figures, .cta")) {
+    for (const el of document.querySelectorAll(".hero, .hero-title, .cta")) {
       const cs = getComputedStyle(el);
       el.style.minHeight = cs.minHeight === "auto" ? "" : `${el.getBoundingClientRect().height}px`;
       el.style.marginTop = cs.marginTop;
@@ -229,12 +179,6 @@ try {
   for (const width of WIDTHS) {
     await load(cdp, width);
     const problems = await evaluate(cdp.send, pageChecks);
-    if (!(await evaluate(cdp.send, beforematchOpens))) problems.push("beforematch does not open the command");
-    if (width === 1440) {
-      const families = await boxFonts(cdp);
-      if (families.some((f) => !/JetBrains Mono/i.test(f)))
-        problems.push(`wtc list box drawing renders in ${families.join(", ")}`);
-    }
     const where = await evaluate(cdp.send, () => {
       const top = (id) => (document.getElementById(id).getBoundingClientRect().top + scrollY) / innerHeight;
       return `page ${(document.documentElement.scrollHeight / innerHeight).toFixed(1)} screens, agents at ${top("agents").toFixed(1)}`;

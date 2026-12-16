@@ -59,7 +59,7 @@ ${commands.map((c) => `- \`${usage(c)}\`: ${c.desc}`).join("\n")}
 
 ## MCP server
 
-\`wtc mcp\` starts an MCP server on stdio with the tools ${mcpTools.map((t) => `\`${t}\``).join(", ")}. Register it in Claude Code for every project with \`${claudeMcpAdd}\`. It is listed in the official MCP Registry as \`${MCP_NAME}\`.
+\`wtc mcp\` starts an MCP server on stdio with the tools ${mcpTools.map((t) => `\`${t}\``).join(", ")}. Register it in Claude Code for every project with \`${claudeMcpAdd}\`, or install the Claude Code plugin (MCP server and agent skill) with \`claude plugin marketplace add mostafasudo/worktree-compose\` then \`claude plugin install worktree-compose@worktree-compose\`. Gemini CLI: \`gemini extensions install https://github.com/mostafasudo/worktree-compose\`. Codex: \`codex mcp add wtc -- wtc mcp\`. VS Code: \`code --add-mcp '{"name":"wtc","type":"stdio","command":"wtc","args":["mcp"]}'\`. It is listed in the official MCP Registry as \`${MCP_NAME}\`.
 
 - [server.json](${RAW}/server.json): the MCP Registry entry
 
