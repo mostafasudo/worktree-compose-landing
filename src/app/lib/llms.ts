@@ -30,7 +30,7 @@ export function buildLlmsTxt({ install, commands, mcpTools, claudeMcpAdd }: Inpu
 
 Install with \`${install}\`, then run \`wtc <command>\`. Never run \`npx wtc\`: an unrelated npm package is named \`wtc\`. Without a global install, use \`npx worktree-compose <command>\`.
 
-Use it when parallel worktrees of one repo fight over a single Docker Compose setup: port conflicts, a shared database or cache, colliding container names. Hardcoded host ports, \`container_name\` and fixed subnets are remapped at runtime; the compose file and every other tracked file are never edited. Each stack keeps its host ports, untracked env files and bind-mounted certificates are copied into the worktree, and \`localhost:<port>\` env values follow the worktree's ports. Works with Docker Compose v2, Podman, OrbStack and Colima. Requires Node.js 20 or newer. MIT licensed.
+Use it when parallel worktrees of one repo fight over a single Docker Compose setup: port conflicts, a shared database or cache, colliding container names. Hardcoded host ports, \`container_name\` and fixed subnets are remapped at runtime; the compose file and every other tracked file are never edited. Each stack keeps its host ports, untracked env files and bind-mounted certificates are copied into the worktree, and \`localhost:<port>\` env values follow the worktree's ports. Works with Docker Compose v2, Podman, OrbStack, Colima and Kiri. Requires Node.js 20 or newer. MIT licensed.
 
 Everyday loop, from inside a worktree (a command without a worktree acts on the one it runs in):
 
