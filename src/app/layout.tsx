@@ -7,7 +7,7 @@ const FONTS = // taste-skill-ignore
   "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap";
 const TITLE = "worktree-compose (wtc): a Docker Compose stack per git worktree";
 const DESCRIPTION =
-  "Zero-config Docker Compose isolation for git worktrees. wtc reads your docker-compose.yml and gives every worktree its own ports, containers and volumes, with stable identities, monorepo env files, Podman and OrbStack support, and an MCP server for AI agents.";
+  "Zero-config Docker Compose isolation for git worktrees. wtc reads your docker-compose.yml and gives every worktree its own ports, containers and volumes, with stable identities, monorepo env files, Podman, OrbStack and Kiri support, and an MCP server for AI agents.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.worktree-compose.com"),
@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     "MCP server",
     "Podman",
     "OrbStack",
+    "Kiri",
     "CLI",
   ],
   alternates: { canonical: "/" },

@@ -128,7 +128,7 @@ export default function Home() {
             </h2>
             <p data-reveal style={i(1)}>
               wtc reads the compose file you already have and never edits it. Works with Docker Compose v2,
-              Podman, OrbStack and Colima.{" "}
+              Podman, OrbStack, Colima and Kiri.{" "}
               <a href={DOCS} className="link" target="_blank" rel="noopener noreferrer">
                 Every command and option is in the docs.
               </a>
