@@ -46,7 +46,7 @@ With every agent on its own stack, integration tests no longer need to wait for 
 code --add-mcp '{"name":"wtc","type":"stdio","command":"wtc","args":["mcp"]}'
 ```
 
-The same reference recommends a workspace-root `.mcp.json` for servers you share with a team:
+The same reference also reads a workspace-root `.mcp.json` in the portable format, which you can commit for your team:
 
 ```json
 {

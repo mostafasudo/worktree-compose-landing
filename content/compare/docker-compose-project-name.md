@@ -92,7 +92,7 @@ Only if the compose file has no fixed host ports and no `container_name`. Otherw
 
 ### Does worktree-compose use -p under the hood?
 
-Yes. It passes `-p <project>` on every compose call and writes `COMPOSE_PROJECT_NAME` into the worktree's `.env`, so a plain `docker compose ps` in the worktree reaches the same stack.
+Yes. It passes `-p <project>` on every compose call and writes `COMPOSE_PROJECT_NAME` into the worktree's `.env`, so a plain `docker compose ps` in the worktree reaches the same stack when that `.env` is untracked. With a tracked `.env` or a custom `envFile`, use `wtc compose`.
 
 ### Can I mix both approaches?
 
