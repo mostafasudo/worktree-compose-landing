@@ -85,6 +85,9 @@ export function SiteFooter({ reveal = false }: { reveal?: boolean }) {
               @mostafasudo
             </a>
           </li>
+          <li>
+            <Link href="/privacy">Privacy</Link>
+          </li>
         </ul>
         <div className="footer-cols">
           <div>
