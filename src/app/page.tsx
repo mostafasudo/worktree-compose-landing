@@ -5,7 +5,10 @@ import { CopyButton, InstallButton } from "./components/CopyButton";
 import { DemoVideo } from "./components/DemoVideo";
 import { InstallBand } from "./components/InstallBand";
 import { Reveal } from "./components/Reveal";
-import { INSTALL } from "./lib/content";
+import { SiteFooter } from "./components/SiteChrome";
+import { FAQ, INSTALL } from "./lib/content";
+import { faqPage, ld } from "./lib/jsonld";
+import { SITE } from "./lib/llms";
 
 const REPO = "https://github.com/mostafasudo/worktree-compose";
 const NPM = "https://www.npmjs.com/package/worktree-compose";
@@ -59,6 +62,9 @@ export default function Home() {
             <li>
               <a href="#agents">Agents</a>
             </li>
+            <li>
+              <a href="/guides">Guides</a>
+            </li>
             <li className="keep">
               <a href={REPO} target="_blank" rel="noopener noreferrer">
                 GitHub
@@ -68,9 +74,12 @@ export default function Home() {
         </nav>
 
         <h1 className="hero-title">
+          <span className="hero-kicker" data-rise style={i(0)}>
+            Docker Compose for git worktrees, without port conflicts:
+          </span>{" "}
           <span className="line">
             <span style={i(0)}>A stack per</span>
-          </span>
+          </span>{" "}
           <span className="line line-2">
             <span style={i(1)}>worktree.</span>
           </span>
@@ -79,8 +88,10 @@ export default function Home() {
         <div className="hero-foot">
           <div>
             <p className="lead" data-rise style={i(0)}>
-              Zero-config Docker Compose isolation for git worktrees: every worktree gets its own ports,
-              containers and volumes, from the compose file you already have.
+              Run one Docker Compose project in several git worktrees, one per AI coding agent, and the second
+              stack hits &ldquo;port is already allocated&rdquo;, container name conflicts and the first one&rsquo;s
+              database. wtc gives every worktree its own ports, containers, database and <code>.env</code>, from the
+              compose file you already have.
             </p>
             <p className="hero-meta" data-rise style={i(1)}>
               <a href={DEVHUNT} className="link" target="_blank" rel="noopener noreferrer">
@@ -109,11 +120,11 @@ export default function Home() {
           <div className="wrap">
             <div className="demo-head">
               <h2 id="demo-h" className="h-section" data-reveal>
-                The whole loop in 46 seconds
+                Four agents, four worktrees, no port conflicts
               </h2>
               <p data-reveal style={i(1)}>
-                Four agents, four worktrees, four stacks on their own ports. Compare them live, promote the winner
-                into main, then clean up.
+                The whole loop in 46 seconds: four agents in four git worktrees, four Compose stacks on their own
+                ports. Compare them live, promote the winner into main, then clean up.
               </p>
             </div>
             <DemoVideo />
@@ -124,11 +135,13 @@ export default function Home() {
         <section className="quick wrap" id="start" aria-labelledby="start-h">
           <div className="quick-text">
             <h2 id="start-h" className="h-section" data-reveal>
-              No config
+              No config, no edits to your compose file
             </h2>
             <p data-reveal style={i(1)}>
-              wtc reads the compose file you already have and never edits it. Works with Docker Compose v2,
-              Podman, OrbStack, Colima and Kiri.{" "}
+              wtc reads the compose file you already have and never edits it. Hardcoded ports and{" "}
+              <code>container_name</code> are remapped at runtime, each worktree gets its own Compose project and
+              database volume, and <code>.env</code> is copied in with its <code>localhost</code> ports pointed at
+              the worktree. Works with Docker Compose v2, Podman, OrbStack, Colima and Kiri.{" "}
               <a href={DOCS} className="link" target="_blank" rel="noopener noreferrer">
                 Every command and option is in the docs.
               </a>
@@ -161,11 +174,15 @@ export default function Home() {
           <div className="wrap">
             <div className="agents-head">
               <h2 id="agents-h" className="h-section" data-reveal>
-                Agents run their own stacks
+                Parallel AI coding agents run their own stacks
               </h2>
               <p data-reveal style={i(1)}>
                 <code>wtc mcp</code> is a built-in MCP server. An agent in a worktree can start its own stack, wait
-                until it is healthy, read its ports, run commands in it and remove it.
+                until it is healthy, read its ports, run commands in it and remove it. Setup guides for{" "}
+                <a href="/agents/claude-code" className="link">Claude Code</a>,{" "}
+                <a href="/agents/cursor" className="link">Cursor</a>, <a href="/agents/codex" className="link">Codex</a>,{" "}
+                <a href="/agents/conductor" className="link">Conductor</a> and{" "}
+                <a href="/agents" className="link">more</a>.
               </p>
             </div>
             <div className="agents-grid">
@@ -176,97 +193,38 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ─── Questions ─── */}
+        <section className="faq wrap" id="faq" aria-labelledby="faq-h">
+          <h2 id="faq-h" className="h-section" data-reveal>
+            Questions
+          </h2>
+          <div className="faq-list">
+            {FAQ.map((f, n) => (
+              <details key={f.q} className="faq-item" data-reveal style={i(n % 3)}>
+                <summary>{f.q}</summary>
+                <p>
+                  {f.a}{" "}
+                  <a href={f.href} className="link">
+                    {f.more}
+                  </a>
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
+
         {/* ─── Install ─── */}
         <InstallBand command={INSTALL} />
       </main>
 
       {/* ─── Footer ─── */}
-      <footer className="footer">
-        <p className="footer-name" aria-hidden="true" data-reveal>
-          <span>worktree-</span>
-          <span>compose</span>
-        </p>
-        <div className="footer-row">
-          <ul className="places">
-            <li>
-              <a href={REPO} target="_blank" rel="noopener noreferrer">
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href={NPM} target="_blank" rel="noopener noreferrer">
-                npm
-              </a>
-            </li>
-            <li>
-              <a href={DEVHUNT} target="_blank" rel="noopener noreferrer">
-                DevHunt
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/mostafasudo" target="_blank" rel="noopener noreferrer">
-                @mostafasudo
-              </a>
-            </li>
-          </ul>
-          <div className="footer-cols">
-            <div>
-              <h3>On this page</h3>
-              <ul>
-                <li>
-                  <a href="#demo">Demo</a>
-                </li>
-                <li>
-                  <a href="#start">Start</a>
-                </li>
-                <li>
-                  <a href="#agents">Agents</a>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h3>Project</h3>
-              <ul>
-                <li>
-                  <a href={`${REPO}/blob/main/docs/README.md`} target="_blank" rel="noopener noreferrer">
-                    Docs
-                  </a>
-                </li>
-                <li>
-                  <a href={`${REPO}/releases`} target="_blank" rel="noopener noreferrer">
-                    Releases
-                  </a>
-                </li>
-                <li>
-                  <a href={`${REPO}/issues`} target="_blank" rel="noopener noreferrer">
-                    Issues
-                  </a>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h3>Files</h3>
-              <ul>
-                <li>
-                  <a href="/SKILL.md">SKILL.md</a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div className="legal">
-          <span>
-            MIT License. Built by{" "}
-            <a href="https://x.com/mostafasudo" className="link" target="_blank" rel="noopener noreferrer">
-              @mostafasudo
-            </a>
-            .
-          </span>
-          <a href="#top" className="link">
-            Back to top
-          </a>
-        </div>
-      </footer>
+      <SiteFooter reveal />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: ld({ "@context": "https://schema.org", "@graph": [faqPage(FAQ, `${SITE}/`)] }),
+        }}
+      />
     </>
   );
 }
