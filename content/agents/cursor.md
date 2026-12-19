@@ -72,6 +72,8 @@ The setup line starts the stack once. To let the agent restart it, read logs and
 
 Without a global install, use `"command": "npx", "args": ["-y", "worktree-compose", "mcp"]`. Use the full package name: an unrelated npm package is named `wtc`.
 
+Or [add it to Cursor in one click](cursor://anysphere.cursor-deeplink/mcp/install?name=wtc&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIndvcmt0cmVlLWNvbXBvc2UiLCJtY3AiXX0%3D): the link opens Cursor and asks you to install that `npx` server.
+
 ## What the agent does
 
 Started inside a worktree, the server's tools act on that worktree's stack:
