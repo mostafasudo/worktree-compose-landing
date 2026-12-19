@@ -3,7 +3,7 @@
  * use wtc, built from the same copy as the page so the two never disagree.
  * Imports only a type, so the tests can load it with type stripping.
  */
-import type { Command } from "./content";
+import type { Command, Faq } from "./content";
 
 export const SITE = "https://www.worktree-compose.com";
 export const REPO = "https://github.com/mostafasudo/worktree-compose";
@@ -15,14 +15,29 @@ export const MCP_NAME = "io.github.mostafasudo/worktree-compose";
 export const SUMMARY =
   "Zero-config Docker Compose isolation for git worktrees. wtc reads the repo's existing docker-compose.yml or compose.yaml and gives every git worktree its own Compose stack: unique host ports, separate containers, networks and volumes, so several AI coding agents or developers can run the full app side by side on one repo.";
 
+export type PageRef = { section: string; slug: string; title: string; description: string };
+
 type Input = {
   install: string;
   commands: Command[];
   mcpTools: string[];
   claudeMcpAdd: string;
+  faq?: Faq[];
+  pages?: PageRef[];
+  sections?: Record<string, { title: string }>;
 };
 
-export function buildLlmsTxt({ install, commands, mcpTools, claudeMcpAdd }: Input): string {
+const pageLink = (p: PageRef) => `- [${p.title}](${SITE}/${p.section}/${p.slug}.md): ${p.description}`;
+
+export function buildLlmsTxt({
+  install,
+  commands,
+  mcpTools,
+  claudeMcpAdd,
+  faq = [],
+  pages = [],
+  sections = {},
+}: Input): string {
   const usage = (c: Command) => `wtc ${c.name}${c.usage ? ` ${c.usage}` : ""}`;
   return `# worktree-compose (wtc)
 
@@ -46,7 +61,20 @@ wtc down                # remove this stack and its volumes
 
 Read a worktree's ports from \`wtc list\`, never from the compose file. Use \`wtc exec\` rather than \`docker exec <name>\`: container names in a project's scripts belong to the main checkout's stack.
 
-## Docs
+${
+  faq.length
+    ? `## Questions and answers
+
+${faq.map((f) => `### ${f.q}\n\n${f.a} More: ${SITE}${f.href}`).join("\n\n")}
+
+`
+    : ""
+}${Object.entries(sections)
+  .map(([key, s]) => {
+    const list = pages.filter((p) => p.section === key);
+    return list.length ? `## ${s.title}\n\n${list.map(pageLink).join("\n")}\n\n` : "";
+  })
+  .join("")}## Docs
 
 - [Documentation](${DOCS_RAW}): every command and flag, port allocation, runtime remapping, file sync, env files, heavy stacks (service selection, shared services, seeded volumes), monorepos, configuration, engines, troubleshooting
 - [Full documentation in one file](${SITE}/llms-full.txt): the same documentation as plain markdown
@@ -71,14 +99,21 @@ ${commands.map((c) => `- \`${usage(c)}\`: ${c.desc}`).join("\n")}
 `;
 }
 
-/** The full documentation as one markdown file, under this file's own title and summary. */
-export function buildLlmsFullTxt(docs: string): string {
+/** The full documentation as one markdown file, under this file's own title and summary, then every guide. */
+export function buildLlmsFullTxt(docs: string, guides: (PageRef & { body: string })[] = []): string {
   const body = docs.replace(/^# .*\n+/, "");
+  // Guides go under one H2 each, their own headings pushed a level down, so the file keeps one H1.
+  const extra = guides
+    .map(
+      (g) =>
+        `## ${g.title}\n\nSource: ${SITE}/${g.section}/${g.slug}\n\n${g.body.replace(/^(#{2,5}) /gm, "#$1 ").trim()}\n`,
+    )
+    .join("\n");
   return `# worktree-compose (\`wtc\`)
 
 > ${SUMMARY}
 
 Source: ${DOCS} (main branch). Short index: ${SITE}/llms.txt
 
-${body}`;
+${body}${extra ? `\n${extra}` : ""}`;
 }

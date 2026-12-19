@@ -107,3 +107,54 @@ export const MCP_TOOLS = COMMANDS.filter((c) => !["skill", "mcp", "compose"].inc
 
 /** Registers the server for every project, not only the directory it runs in. */
 export const CLAUDE_MCP_ADD = "claude mcp add --scope user wtc -- wtc mcp";
+
+export type Faq = { q: string; a: string; href: string; more: string };
+
+/**
+ * The questions people search for, answered in the words they search with.
+ * Shown on the page, in its FAQPage schema, in /index.md and in /llms.txt.
+ */
+export const FAQ: Faq[] = [
+  {
+    q: "How do I run Docker Compose in several git worktrees at once?",
+    a: "Give each worktree its own Compose project name and its own host ports. worktree-compose does both from the compose file you already have: run wtc start inside a worktree and it gets free host ports, its own containers, networks and volumes, and its own env files, next to every other worktree's stack.",
+    href: "/guides/git-worktree-docker-compose",
+    more: "Docker Compose in git worktrees",
+  },
+  {
+    q: "Why does my second worktree fail with \"port is already allocated\"?",
+    a: "Both checkouts publish the same host port, such as 5432:5432, and only one process can bind it. wtc gives every worktree free host ports and keeps them, and remaps hardcoded ports at runtime without editing the compose file (Docker Compose 2.24.4 or newer).",
+    href: "/guides/port-is-already-allocated",
+    more: "Fixing port is already allocated",
+  },
+  {
+    q: "Can each git worktree have its own database?",
+    a: "Yes. Each worktree's stack runs as its own Compose project, so its Postgres, MySQL or Redis gets its own named volume, and localhost URLs in its .env point at its own ports. seedVolumes copies the main checkout's data into a new stack once, if you want to start from it.",
+    href: "/guides/database-per-git-worktree",
+    more: "One database per worktree",
+  },
+  {
+    q: "How do I get my .env files into a new git worktree?",
+    a: "git worktree add only brings tracked files, so a gitignored .env stays behind. wtc start copies the env file from the main checkout on every start, along with the other untracked files the stack reads and anything .worktreeinclude lists, and points localhost ports in it at the worktree's own ports.",
+    href: "/guides/env-files-in-git-worktrees",
+    more: ".env files in git worktrees",
+  },
+  {
+    q: "How do I run several AI coding agents in parallel, each with its own stack?",
+    a: "Put each agent in its own git worktree and give each worktree its own Compose stack. wtc has a built-in MCP server, so Claude Code, Cursor, Codex, Gemini CLI or VS Code can start their stack, wait until it is healthy, read its ports, run commands in it and remove it on their own.",
+    href: "/guides/parallel-ai-coding-agents",
+    more: "Parallel AI coding agents",
+  },
+  {
+    q: "Does worktree-compose change my docker-compose.yml?",
+    a: "No. wtc never writes a file git tracks. Hardcoded host ports, container_name and pinned subnets are remapped through a compose override it generates in .git/wtc/compose/, outside your working tree.",
+    href: "/docs/start",
+    more: "What wtc start does",
+  },
+  {
+    q: "What does it cost and what does it need?",
+    a: "It is free and MIT licensed. It needs Node.js 20 or newer, Git 2.17 or newer, and Docker with Compose v2 or Podman, and works with Docker Desktop, OrbStack, Colima and Kiri. Install it with npm install -g worktree-compose, or run npx worktree-compose without installing.",
+    href: "/compare/docker-compose-project-name",
+    more: "Compared with docker compose -p",
+  },
+];
