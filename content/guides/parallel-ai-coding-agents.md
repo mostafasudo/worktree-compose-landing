@@ -79,7 +79,7 @@ Register it in Claude Code for every project:
 claude mcp add --scope user wtc -- wtc mcp
 ```
 
-Or install the Claude Code plugin, which adds the MCP server and the agent skill, and runs the server with `npx -y worktree-compose mcp`:
+Or install the Claude Code plugin, which adds the MCP server and the agent skill, and runs the server with `npx`, pinned to the release the plugin came with:
 
 ```bash
 claude plugin marketplace add mostafasudo/worktree-compose

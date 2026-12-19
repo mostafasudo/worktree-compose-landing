@@ -31,7 +31,7 @@ Without `--scope user`, Claude Code registers it for the current project only. O
 }
 ```
 
-Or install the Claude Code plugin, which adds the MCP server and the [agent skill](/docs/skill) in one step. It runs the server with `npx -y worktree-compose mcp`, so it needs no global install:
+Or install the Claude Code plugin, which adds the MCP server and the [agent skill](/docs/skill) in one step. It runs the server with `npx`, pinned to the release the plugin came with, so it needs no global install:
 
 ```bash
 claude plugin marketplace add mostafasudo/worktree-compose
