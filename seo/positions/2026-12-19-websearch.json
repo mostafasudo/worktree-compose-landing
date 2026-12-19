@@ -1,0 +1,806 @@
+{
+ "date": "2026-12-19",
+ "engine": "WebSearch tool (US)",
+ "notes": "producthunt.com/@levwtech/activity (#3 for 'worktree-compose') is the maker's PH profile, not counted as ours. Top 10 = first 10 result URLs as returned, duplicates/.md variants kept.",
+ "results": [
+  {
+   "query": "worktree-compose",
+   "our_position": 1,
+   "our_url": "https://www.producthunt.com/products/worktree-compose/reviews?page=2",
+   "top10": [
+    "https://www.producthunt.com/products/worktree-compose/reviews?page=2",
+    "https://root.packagist.org/packages/deskhq/laravel-worktree",
+    "https://www.producthunt.com/@levwtech/activity",
+    "https://packagist.org/packages/deskhq/laravel-worktree",
+    "https://pypi.org/project/wco/",
+    "https://devhunt.org/tool/worktree-compose",
+    "https://raw.githubusercontent.com/tomevault-io/skills-registry/main/0-sayed--auto-pr--wtc/SKILL.md",
+    "https://dev.to/janvandorth/testing-microservice-changes-from-git-worktrees-end-to-end-without-the-terminal-tab-explosion-e1f",
+    "https://github.com/mytrak/ctree/wiki",
+    "https://pkg.go.dev/github.com/l0wskilled/mutti"
+   ]
+  },
+  {
+   "query": "wtc worktree compose",
+   "our_position": 5,
+   "our_url": "https://www.producthunt.com/products/worktree-compose/reviews?page=2",
+   "top10": [
+    "https://raw.githubusercontent.com/tomevault-io/skills-registry/main/0-sayed--auto-pr--wtc/SKILL.md",
+    "https://tomevault.io/tome/0-sayed/auto-pr",
+    "https://pypi.org/project/wco/",
+    "https://pypi.org/project/wtcode/",
+    "https://www.producthunt.com/products/worktree-compose/reviews?page=2",
+    "https://www.everydev.ai/tools/worktree-compose",
+    "https://docs.rs/crate/worktrunk/0.56.0/source/docs/static/step.md",
+    "https://docs.rs/crate/worktrunk/0.28.2/source/CHANGELOG.md",
+    "https://github.com/todoengineering/wt",
+    "https://pkg.go.dev/github.com/raphi011/wt@v0.1.0"
+   ]
+  },
+  {
+   "query": "git worktree docker compose",
+   "our_position": 9,
+   "our_url": "https://www.producthunt.com/products/worktree-compose/reviews?page=2",
+   "top10": [
+    "https://pypi.org/project/wco/",
+    "https://github.com/daikiymmt/dwt",
+    "https://github.com/mytrak/ctree/wiki",
+    "https://packagist.org/packages/deskhq/laravel-worktree",
+    "https://pkg.go.dev/github.com/l0wskilled/mutti",
+    "https://docs.docker.com/desktop/features/vmm/performance-checks/git-worktree/",
+    "https://github.com/chamitachama/wtree",
+    "https://dev.to/janvandorth/testing-microservice-changes-from-git-worktrees-end-to-end-without-the-terminal-tab-explosion-e1f",
+    "https://www.producthunt.com/products/worktree-compose/reviews?page=2",
+    "https://github.com/foreverfl/gitt"
+   ]
+  },
+  {
+   "query": "git worktree with docker compose",
+   "our_position": 7,
+   "our_url": "https://www.producthunt.com/products/worktree-compose/reviews?page=2",
+   "top10": [
+    "https://pypi.org/project/wco/",
+    "https://github.com/daikiymmt/dwt",
+    "https://github.com/mytrak/ctree/wiki",
+    "https://docs.docker.com/desktop/features/vmm/performance-checks/git-worktree/",
+    "https://github.com/foreverfl/gitt",
+    "https://dev.to/janvandorth/testing-microservice-changes-from-git-worktrees-end-to-end-without-the-terminal-tab-explosion-e1f",
+    "https://www.producthunt.com/products/worktree-compose/reviews?page=2",
+    "https://packagist.org/packages/deskhq/laravel-worktree",
+    "https://github.com/chamitachama/wtree",
+    "https://awesome.ecosyste.ms/projects/github.com%2Fkenfdev%2Fcontainer-wt"
+   ]
+  },
+  {
+   "query": "docker compose git worktree",
+   "our_position": 5,
+   "our_url": "https://www.producthunt.com/products/worktree-compose/reviews?page=2",
+   "top10": [
+    "https://pypi.org/project/wco/",
+    "https://docs.docker.com/desktop/features/vmm/performance-checks/git-worktree/",
+    "https://github.com/daikiymmt/dwt",
+    "https://github.com/mytrak/ctree/wiki",
+    "https://www.producthunt.com/products/worktree-compose/reviews?page=2",
+    "https://awesome.ecosyste.ms/projects/github.com%2Fkenfdev%2Fcontainer-wt",
+    "https://dev.to/janvandorth/testing-microservice-changes-from-git-worktrees-end-to-end-without-the-terminal-tab-explosion-e1f",
+    "https://www.docker.com/?p=51058",
+    "https://www.docker.com/blog/scaling-docker-compose-up/",
+    "https://docs.docker.com/desktop/features/vmm/performance-checks/git-worktree.md"
+   ]
+  },
+  {
+   "query": "git worktrees docker",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://docs.docker.com/desktop/features/vmm/performance-checks/git-worktree/",
+    "https://docs.docker.com/desktop/features/vmm/performance-checks/git-worktree.md",
+    "https://gist.github.com/jtsternberg/ea58569dbc7531d51325621e7f5ec1fe",
+    "https://www.github.com/bitcoin/bitcoin/issues/29972",
+    "https://tessl.io/registry/daaain/devcontainer-security/files/WORKTREE-SUPPORT.md",
+    "https://packagist.org/packages/deskhq/laravel-worktree",
+    "https://awesome.ecosyste.ms/projects/github.com%2Fkenfdev%2Fcontainer-wt",
+    "https://nickjanetakis.com/blog/build-docker-images-in-a-git-repo-but-only-committed-changes",
+    "https://awesome.ecosyste.ms/projects/github.com%2Fkenfdev%2Fdevcontainer-wt",
+    "https://www.kernel.org/pub/software/scm/git/docs/git-worktree.html"
+   ]
+  },
+  {
+   "query": "git worktree port",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://git-scm.com/docs/git-worktree.html",
+    "https://www.git-scm.com/docs/git-worktree",
+    "https://docs.rs/vex-git/0.7.2/vex_git/trait.GitPort.html",
+    "https://manpages.debian.org/experimental/git-man/git-worktree.1.en.html",
+    "https://web.mit.edu/git/git-doc/git-worktree.html",
+    "https://web.mit.edu/git/www/git-worktree.html",
+    "https://manpages.debian.org/testing/git-man/git-worktree.1.en.html",
+    "https://www.kernel.org/pub/scm/git/git-htmldocs.git/tree/git-worktree.txt",
+    "https://www.kernel.org/pub/software/scm/git/docs/git-worktree.html",
+    "https://man.archlinux.org/man/extra/git/git-worktree.1.en"
+   ]
+  },
+  {
+   "query": "git worktree port conflict",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://community.vercel.com/t/using-portless-with-conductor-git-worktrees/34557.md",
+    "https://dev.to/ericbsantana/stop-your-ai-agents-from-clashing-meet-worktree-wizardry-2anh",
+    "https://mindstudio.ai/blog/git-worktrees-claude-code-parallel-development",
+    "https://madewithlove.com/blog/worktrunk-takes-the-friction-out-of-git-worktrees.md",
+    "https://community.vercel.com/t/using-portless-with-conductor-git-worktrees/34557",
+    "https://docs.saaspegasus.com/experimental/git-worktrees/",
+    "https://developertoolkit.ai/de/fixes/worktrees-astro-port-collision/",
+    "https://xata.io/blog/my-git-worktree-setup-using-worktrunk-and-caddy",
+    "https://github.com/chamitachama/wtree",
+    "https://developer.upsun.com/posts/ai/git-worktrees-for-parallel-ai-coding-agents"
+   ]
+  },
+  {
+   "query": "git worktree database",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://git-scm.com/docs/git-worktree?lid=Mk1tAiqwgb9pim0W",
+    "https://git-scm.com/docs/git-worktree.html",
+    "https://man.archlinux.org/man/extra/git/git-worktree.1.en",
+    "https://www.kernel.org/pub/software/scm/git/docs/git-worktree.html",
+    "https://code.googlesource.com/git/+/60aa81f2ef4a683e1b509da60216afbc66e9b72d/Documentation/git-worktree.adoc",
+    "https://www.jetbrains.com/help/datagrip/2026.3/use-git-worktrees.html",
+    "https://chromium.googlesource.com/external/gitster/git-htmldocs/+/4e52e762bc7809ce2cd375fcce650ca39efcf4e8/git-worktree.adoc",
+    "https://www.kernel.org/pub/scm/git/git-htmldocs.git/tree/git-worktree.txt",
+    "https://www.jetbrains.com/help/datagrip/use-git-worktrees.html",
+    "https://man.archlinux.org/man/git-worktree.1.en"
+   ]
+  },
+  {
+   "query": "git worktree db",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://manpages.debian.org/experimental/git-man/git-worktree.1.en.html",
+    "https://www.jetbrains.com/help/datagrip/2026.3/use-git-worktrees.html",
+    "https://www.jetbrains.com/help/datagrip/use-git-worktrees.html",
+    "https://web.mit.edu/git/git-doc/git-worktree.html",
+    "https://man.archlinux.org/man/extra/git/git-worktree.1.en",
+    "https://git-scm.com/docs/git-worktree/2.29.0",
+    "https://git-scm.com/docs/git-worktree.html",
+    "https://www.kernel.org/pub/software/scm/git/docs/git-worktree.html",
+    "https://man.he.net/man1/git-worktree",
+    "https://chromium.googlesource.com/external/gitster/git-htmldocs/+/4e52e762bc7809ce2cd375fcce650ca39efcf4e8/git-worktree.adoc"
+   ]
+  },
+  {
+   "query": "git worktree copy env file",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://pypi.org/project/git-env/",
+    "https://gist.github.com/aviflombaum/b89a7e4c415f3c17d3ef37476fd477f2",
+    "https://sephib.github.io/automating-env-files-in-git-worktrees.html",
+    "https://gist.github.com/davej/a43caf453bcba02ae56041f190a7601e",
+    "https://github.com/venables/wt",
+    "https://docs.rs/git-workon-lib/0.5.1/src/workon/copy_untracked.rs.html",
+    "https://www.conductor.build/docs/guides/use-files-to-copy",
+    "https://github.com/wh1ter4bb1t-js/nw",
+    "https://docs.rs/git-workon-lib/0.2.1/src/workon/copy_untracked.rs.html",
+    "https://dev.to/satococoa/git-worktreeinclude-a-tiny-cli-for-safely-carrying-over-ignored-files-across-git-worktrees-5cdm"
+   ]
+  },
+  {
+   "query": "git worktrees env files",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://sephib.github.io/automating-env-files-in-git-worktrees.html",
+    "https://github.com/chamitachama/wtree",
+    "https://gist.github.com/HendrikPetertje/6741a53dfaed66ca17ce9d7779317af3",
+    "https://posthog.com/docs/posthog-code/worktrees.md",
+    "https://gist.github.com/davej/a43caf453bcba02ae56041f190a7601e",
+    "https://sources.debian.org/src/git-lfs/3.6.1-1/t/t-worktree.sh",
+    "https://github.com/venables/wt",
+    "https://posthog.com/docs/posthog-desktop/worktrees.md",
+    "https://sources.debian.org/src/git-lfs/3.7.1-1/t/t-worktree.sh",
+    "https://spin.atomicobject.com/?p=3674367"
+   ]
+  },
+  {
+   "query": "git worktree untracked files",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://discuss.ai.google.dev/t/git-worktrees-from-cursor/114518.md",
+    "https://git-scm.com/docs/git-worktree",
+    "https://web.mit.edu/git/www/git-worktree.html",
+    "https://web.mit.edu/git/git-doc/git-worktree.html",
+    "https://chromium.googlesource.com/external/gitster/git-htmldocs/+/4e52e762bc7809ce2cd375fcce650ca39efcf4e8/git-worktree.adoc",
+    "https://www.kernel.org/pub/software/scm/git/docs/git-worktree.html",
+    "https://git-scm.com/docs/git-worktree/2.54.0.html",
+    "https://kernel.googlesource.com/pub/scm/git/git-manpages/+/fc10f45db2c5c1eb1eadb813b231542b094a8d88/man1/git-worktree.1",
+    "https://code.googlesource.com/git/+/06ebae09f57da52ae28b3c1548718c42063fab31/Documentation/git-worktree.txt",
+    "https://code.googlesource.com/git/+/60aa81f2ef4a683e1b509da60216afbc66e9b72d/Documentation/git-worktree.adoc"
+   ]
+  },
+  {
+   "query": "git worktree with .env",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://pypi.org/project/git-env/",
+    "https://gist.github.com/jtsternberg/ea58569dbc7531d51325621e7f5ec1fe",
+    "https://sephib.github.io/automating-env-files-in-git-worktrees.html",
+    "https://github.com/chamitachama/wtree",
+    "https://github.com/ibedwi/enman",
+    "https://gist.github.com/davej/a43caf453bcba02ae56041f190a7601e",
+    "https://github.com/venables/wt",
+    "https://dev.to/helgesverre/conductordev-laravel-herd-worktrees-that-actually-work-1j3a",
+    "https://xata.io/blog/my-git-worktree-setup-using-worktrunk-and-caddy",
+    "https://gist.github.com/HendrikPetertje/6741a53dfaed66ca17ce9d7779317af3"
+   ]
+  },
+  {
+   "query": "claude code worktree docker",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://docs.docker.com/sandboxes-cli/agents/claude-code/",
+    "https://docs.docker.com/sandboxes-cli/agents/claude-code.md",
+    "https://bloggingabout.net/2026/02/20/claude-code-worktrees-and-configuration/",
+    "https://dev.to/augusto_chirico/claude-code-loves-worktrees-your-infrastructure-doesnt-kfi",
+    "https://code.claude.com/docs/en/worktrees",
+    "https://tessl.io/registry/daaain/devcontainer-security/files/WORKTREE-SUPPORT.md",
+    "https://code.claude.com/docs/en/worktrees.md",
+    "https://code.claude.com/docs/id/worktrees.md",
+    "https://www.docker.com/blog/run-claude-code-with-docker/",
+    "https://www.docker.com/?p=86891"
+   ]
+  },
+  {
+   "query": "claude code git worktree docker",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://code.claude.com/docs/en/worktrees",
+    "https://code.claude.com/docs/id/worktrees",
+    "https://code.claude.com/docs/id/worktrees.md",
+    "https://code.claude.com/docs/en/worktrees.md",
+    "https://tessl.io/registry/daaain/devcontainer-security/files/WORKTREE-SUPPORT.md",
+    "https://code.claude.com/docs/de/worktrees",
+    "https://bloggingabout.net/2026/02/20/claude-code-worktrees-and-configuration/",
+    "https://dev.to/augusto_chirico/claude-code-loves-worktrees-your-infrastructure-doesnt-kfi",
+    "https://betterstack.com/community/guides/ai/git-worktrees-claude/",
+    "https://joeyyu23.github.io/claude-code-handbook/v1/en/book2-advanced/21-worktree"
+   ]
+  },
+  {
+   "query": "docker sandbox git worktree",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://docs.docker.com/sandboxes-cli/workflows/git/",
+    "https://docs.docker.com/sandboxes-cli/workflows/git.md",
+    "https://docs.docker.com/ai/sandboxes/workflows/git.md",
+    "https://docs.docker.com/ai/sandboxes/workflows/git/",
+    "https://docker.com/blog/docker-sandbox-code-checkout-workflows",
+    "https://www.docker.com/blog/docker-sandbox-code-checkout-workflows/?at_exp=DO112.B0",
+    "https://www.docker.com/?p=95666",
+    "https://docs.docker.com/ai/sandboxes/workflows.md",
+    "https://docs.docker.com/desktop/features/vmm/performance-checks/git-worktree/",
+    "https://docs.docker.com/ai/sandboxes/usage.md"
+   ]
+  },
+  {
+   "query": "git worktrees for parallel agents",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://realpython.com/git-worktree-ai-agents/",
+    "https://www.kdnuggets.com/?p=205761",
+    "https://augmentcode.com/guides/git-worktrees-parallel-ai-agent-execution",
+    "https://dev.to/sahil_kat/how-to-keep-parallel-coding-agents-from-stepping-on-each-other-e5g",
+    "https://www.kdnuggets.com/git-worktrees-for-ai-development",
+    "https://docs.openwebui.com/ecosystem/computer/use-cases/parallel-agents-on-worktrees",
+    "https://docs.openwebui.com/ecosystem/computer/use-cases/parallel-agents-on-worktrees.txt",
+    "https://dev.to/sonim1/using-git-worktree-for-parallel-ai-agent-development-44nb",
+    "https://dev.to/jsmanifest/parallel-ai-coding-with-git-worktrees-run-multiple-agents-without-conflicts-11na",
+    "https://dev.to/raylabs/git-worktrees-for-ai-agents-4jnm"
+   ]
+  },
+  {
+   "query": "git worktrees for ai agents",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://realpython.com/git-worktree-ai-agents/",
+    "https://www.kdnuggets.com/?p=205761",
+    "https://www.kdnuggets.com/git-worktrees-for-ai-development",
+    "https://nx.dev/blog/git-worktrees-ai-agents",
+    "https://dev.to/ufebri/git-worktrees-for-ai-agents-4jnm",
+    "https://dev.to/raylabs/git-worktrees-for-ai-agents-4jnm",
+    "https://dev.to/sonim1/using-git-worktree-for-parallel-ai-agent-development-44nb",
+    "https://towardsdatascience.com/ai-agents-need-their-own-desk-and-git-worktrees-give-it-one/",
+    "https://www.ssw.com.au/rules/git-worktrees",
+    "https://medium.com/@mabd.dev/git-worktrees-the-secret-weapon-for-running-multiple-ai-coding-agents-in-parallel-e9046451eb96"
+   ]
+  },
+  {
+   "query": "git worktrees for multiple claude sessions",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://code.claude.com/docs/en/worktrees.md",
+    "https://code.claude.com/docs/en/worktrees",
+    "https://dev.to/_suleyman/git-worktrees-how-to-run-multiple-claude-code-sessions-at-once-1i81",
+    "https://code.claude.com/docs/de/worktrees.md",
+    "https://code.claude.com/docs/ja/worktrees.md",
+    "https://betterstack.com/community/guides/ai/git-worktrees-claude/",
+    "https://dev.to/qcrao/why-i-run-claude-code-in-git-worktrees-and-you-probably-should-too-3307",
+    "https://buttondown.com/redpen/archive/git-worktrees-let-one-repo-run-two-claude/",
+    "https://dev.to/datadeer/part-2-running-multiple-claude-code-sessions-in-parallel-with-git-worktree-165i",
+    "https://dev.to/gause/git-worktrees-with-claude-code-laravel-and-herd-49d1"
+   ]
+  },
+  {
+   "query": "git worktrees mcp",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://github.com/ben-rogerson/git-worktree-toolbox",
+    "https://github.com/fnebenfuehr/worktree-cli",
+    "https://glama.ai/mcp/servers/cyanheads/git-mcp-server/tools/git_worktree",
+    "https://socket.dev/npm/package/git-worktree-toolbox",
+    "https://docsearch.algolia.com/mcp/docs/repo/coderabbitai/git-worktree-runner",
+    "https://lobehub.com/ja/mcp/ben-rogerson-git-worktree-toolbox",
+    "https://cljdoc.org/d/org.hugoduncan/mcp-tasks/0.1.113/doc/git-worktrees-for-task-isolation",
+    "https://glama.ai/mcp/servers/anatolykoptev/gtr-mcp",
+    "https://lobehub.com/mcp/georgeasoto-worktree-tools-mcp",
+    "https://mcpservers.org/servers/bnomei/wtp-mcp"
+   ]
+  },
+  {
+   "query": "git worktrees devcontainer",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://tessl.io/registry/daaain/devcontainer-security/files/WORKTREE-SUPPORT.md",
+    "https://zenn.dev/kohsuk/articles/1b5578235bc26d",
+    "https://github.com/athal7/opencode-devcontainers",
+    "https://awesome.ecosyste.ms/projects/github.com%2Fkenfdev%2Fdevcontainer-wt",
+    "https://github.com/smorinlabs/worktreeflow",
+    "https://cdn.jsdelivr.net/gh/lanquarden/pi-dev-worktrees@main/README.md",
+    "https://awesome.ecosyste.ms/api/v1/projects/github.com%2Fkenfdev%2Fdevcontainer-wt",
+    "https://gitworktree-org.pages.dev/guides/devcontainer",
+    "https://kunal-pathak.pages.dev/blog/git-worktrees-dev-containers-guide/",
+    "https://manpages.debian.org/testing/git-man/git-worktree.1.en.html"
+   ]
+  },
+  {
+   "query": "git worktrees with cursor",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://discuss.ai.google.dev/t/git-worktrees-from-cursor/114518.md",
+    "https://cursor.com/docs/configuration/worktrees",
+    "https://cursor.com/docs/configuration/worktrees.md",
+    "https://gist.github.com/davej/a43caf453bcba02ae56041f190a7601e",
+    "https://medium.com/@j.silva_46611/multitasking-with-cursor-using-git-worktree-for-parallel-branch-development-7505499a1bfc",
+    "https://github.com/REN-100/git-worktree-runner",
+    "https://forum.cursor.com/t/update-on-git-worktree-support-broken-lsp-ai-features/166479.md",
+    "https://forum.cursor.com/t/working-with-worktrees-in-cursor/153472/3.md",
+    "https://forum.cursor.com/t/worktrees-for-multi-projects/160168.md",
+    "https://flaviocopes.com/ai-glossary/git-worktrees/"
+   ]
+  },
+  {
+   "query": "git worktrees with codex",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://developers.openai.com/codex/app/worktrees",
+    "https://developers.openai.com/ja-JP/docs/environments/git-worktrees",
+    "https://learn.chatgpt.com/docs/environments/git-worktrees?site_locale=en",
+    "https://developers.openai.com/es-419/docs/environments/git-worktrees",
+    "https://developers.openai.com/zh-Hans/docs/environments/git-worktrees",
+    "https://developers.openai.com/fr-FR/docs/environments/git-worktrees",
+    "https://learn.chatgpt.com/codex/environments/git-worktrees",
+    "https://learn.chatgpt.com/docs/environments/git-worktrees",
+    "https://learn.chatgpt.com/docs/environments/git-worktrees.md",
+    "https://community.openai.com/t/branch-workspaces-native-git-worktree-management-for-parallel-codex-tasks/1384924"
+   ]
+  },
+  {
+   "query": "git worktree gemini cli",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://geminicli.com/docs/cli/git-worktrees.md",
+    "https://geminicli.com/docs/cli/git-worktrees/",
+    "https://inventivehq.com/knowledge-base/gemini/how-to-use-git-worktrees",
+    "https://docs.rs/crate/worktrunk/latest/source/docs/static/claude-code.md",
+    "https://googlecloudplatform.github.io/cloud-solutions/build-with-gemini-demo/parallel-feature-development",
+    "https://awesome.ecosyste.ms/projects/github.com%2Fshutootaki%2Fgwm",
+    "https://www.verdent.ai/guides/gemini-cli-v038-worktree-plan-mode",
+    "https://dev.to/sonim1/using-git-worktree-for-parallel-ai-agent-development-44nb",
+    "https://www.verdent.ai/ja/guides/gemini-cli-v038-worktree-plan-mode",
+    "https://www.verdent.ai/ar/guides/gemini-cli-v038-worktree-plan-mode"
+   ]
+  },
+  {
+   "query": "git worktrees copilot cli",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://pkg.go.dev/github.com/vhvb1989/cw",
+    "https://inventivehq.com/knowledge-base/copilot/how-to-use-git-worktrees",
+    "https://github.blog/ai-and-ml/what-are-git-worktrees-and-why-should-i-use-them/",
+    "https://github.blog/ai-and-ml/github-copilot/what-are-git-worktrees-and-why-should-I-use-them/",
+    "https://ca.linkedin.com/in/dmelos",
+    "https://github.blog/ai-and-ml/github-copilot/what-are-git-worktrees-and-why-should-i-use-them/",
+    "https://dev.to/htekdev/git-worktree-the-infrastructure-that-unlocks-agentic-development-4l9m",
+    "https://github.blog/ai-ml/github-copilot/what-are-git-worktrees-and-why-should-i-use-them/",
+    "https://levelup.gitconnected.com/running-parallel-github-copilot-agent-sessions-with-tmux-and-git-worktrees-7f52eeaad201",
+    "https://betterstack.com/community/guides/ai/git-worktrees-claude/"
+   ]
+  },
+  {
+   "query": "git worktrees opencode",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://pkg.go.dev/github.com/axelgar/opentree",
+    "https://developers.openai.com/codex/app/worktrees",
+    "https://pkg.go.dev/github.com/axelgar/opentree@v1.0.1",
+    "https://docs.rs/opencode-sdk/0.1.7/src/opencode_sdk/http/worktree.rs.html",
+    "https://code.claude.com/docs/en/worktrees",
+    "https://raw.githubusercontent.com/alvinunreal/oh-my-opencode-slim/HEAD/docs/worktrees.md",
+    "https://learnopencode.com/en/5-advanced/25-git-worktree",
+    "https://code.claude.com/docs/en/worktrees.md",
+    "https://medium.com/intent-driven-dev/git-worktrees-with-openspec-19dcf186a63f",
+    "https://tessl.io/registry/skills/github/alvinunreal/oh-my-opencode-slim/worktrees"
+   ]
+  },
+  {
+   "query": "git worktrees kiro",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://www.jetbrains.com/help/go/use-git-worktrees.html.md",
+    "https://www.jetbrains.com/help/clion/use-git-worktrees.html.md",
+    "https://github.blog/ai-and-ml/what-are-git-worktrees-and-why-should-i-use-them/",
+    "https://github.blog/tag/git-worktrees/",
+    "https://notes.kodekloud.com/docs/Loop-Engineering/Components/Worktrees/page.md",
+    "https://help.gitkraken.com/?p=11800",
+    "https://help.gitkraken.com/gitkraken-desktop/worktrees/",
+    "https://man.archlinux.org/man/git-worktree.1.en",
+    "https://www.kdnuggets.com/?p=205761",
+    "https://pristren.com/blog/shared-kiro-crew-vs-codex-worktrees/"
+   ]
+  },
+  {
+   "query": "how to run multiple claude code agents in parallel",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://towardsdatascience.com/how-to-run-claude-code-agents-in-parallel/",
+    "https://code.claude.com/docs/en/agents.md",
+    "https://ee.linkedin.com/in/enn-petersoo",
+    "https://bg.linkedin.com/in/georgimavridis",
+    "https://towardsdatascience.com/how-to-run-coding-agents-in-parallell/",
+    "https://medium.com/@koriigami/running-parallel-claude-code-agents-on-a-single-codebase-927d70e7349d",
+    "https://towardsdatascience.com/how-to-effectively-run-many-claude-code-sessions-in-parallel/",
+    "https://pub.towardsai.net/how-to-run-claude-code-agents-in-parallel-a833d8c7330c",
+    "https://dev.to/subprime2010/claude-code-parallel-agents-how-to-run-multiple-ai-instances-on-the-same-codebase-5ggn",
+    "https://dev.to/lainagent_ai/how-to-run-multiple-claude-code-agents-in-parallel-subagents-worktrees-and-a-kanban-board-1l5j"
+   ]
+  },
+  {
+   "query": "can i run multiple claude code sessions in parallel",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://code.claude.com/docs/en/agent-view",
+    "https://code.claude.com/docs/en/worktrees.md",
+    "https://code.claude.com/docs/en/agents.md",
+    "https://towardsdatascience.com/how-to-effectively-run-many-claude-code-sessions-in-parallel/",
+    "https://academy.claude.com/courses/ai-native-sdlc-playbook/parallel-sessions-and-subagents",
+    "https://www.mindstudio.ai/blog/claude-code-parallel-sessions",
+    "https://dev.to/datadeer/part-2-running-multiple-claude-code-sessions-in-parallel-with-git-worktree-165i",
+    "https://www.mindstudio.ai/blog/parallel-agentic-development-claude-code-worktrees",
+    "https://www.how2shout.com/how-to/run-multiple-claude-code-instances.html",
+    "https://dev.to/amitrix/how-many-claude-code-sessions-can-and-should-you-run-simultaneously-72k"
+   ]
+  },
+  {
+   "query": "docker compose multiple instances different ports",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://forums.docker.com/t/multiple-instances-of-docker-compose-on-a-single-server-that-listen-on-different-ports/137757",
+    "https://community.traefik.io/t/multiple-docker-compose-treafik-instances/11299.md",
+    "https://forums.docker.com/t/two-instances-of-same-application-with-docker-compose/94824",
+    "https://community.traefik.io/t/multiple-docker-compose-treafik-instances/11299",
+    "https://forums.docker.com/t/two-instances-of-same-application-with-docker-compose/94824/3",
+    "https://forums.docker.com/t/two-instances-of-same-application-with-docker-compose/94824/1",
+    "https://www.digitalocean.com/community/questions/how-to-run-multiple-containers-of-the-same-image-and-expose-different-ports?comment=168703",
+    "https://www.nutrient.io/blog/how-to-use-docker-compose-to-run-multiple-instances-of-a-service-in-development/",
+    "https://forums.docker.com/t/how-to-access-multiple-docker-compose-instances-with-different-domains-on-same-machine/18035",
+    "https://www.manning.com/preview/learn-docker-in-a-month-of-lunches-second-edition/chapter-10"
+   ]
+  },
+  {
+   "query": "run multiple instances of docker compose",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://community.traefik.io/t/multiple-docker-compose-treafik-instances/11299.md",
+    "https://www.manning.com/preview/learn-docker-in-a-month-of-lunches-second-edition/chapter-10",
+    "https://forums.docker.com/t/cannot-run-multiple-docker-compose-on-centos7/144416.md",
+    "https://forums.docker.com/t/multiple-instances-of-docker-compose-on-a-single-server-that-listen-on-different-ports/137757",
+    "https://pspdfkit.com/blog/2018/how-to-use-docker-compose-to-run-multiple-instances-of-a-service-in-development/",
+    "https://www.nutrient.io/blog/how-to-use-docker-compose-to-run-multiple-instances-of-a-service-in-development/",
+    "https://forums.docker.com/t/cant-start-more-than-one-docker-compose-containers/114787",
+    "https://forums.docker.com/t/best-method-for-using-a-docker-compose-file-for-multiple-instantiations-of-the-same-configuration/54397",
+    "https://appwrite.io/threads/1325764786079928351",
+    "https://socket.dev/pypi/package/multidocker/overview/1.0.4/tar-gz"
+   ]
+  },
+  {
+   "query": "docker compose port already allocated",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://github.com/docker/compose/issues/4950",
+    "https://forums.docker.com/t/error-with-dokcer-compose/152245.md",
+    "https://forums.docker.com/t/having-trouble-parameterizing-a-network/148131.md",
+    "https://www.github.com/docker/compose/issues/3277",
+    "https://dev.to/hyun_hyun/docker-error-port-is-already-allocated-2pm3",
+    "https://forums.docker.com/t/port-is-already-allocated-error-while-port-is-free/138867",
+    "https://dev.to/sensorario/bind-for-00008080-failed-port-is-already-allocated-4nk6",
+    "https://forums.docker.com/t/having-trouble-parameterizing-a-network/148131",
+    "https://forums.docker.com/t/failing-to-build-erpnext-due-to-port-already-allocated/148140",
+    "https://forums.docker.com/t/bind-for-127-0-0-1-80-failed-when-running-multiple-projects-on-secondary-loopback-addresses/151793"
+   ]
+  },
+  {
+   "query": "docker compose container name conflict",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://forums.docker.com/t/docker-compose-confilct-default-container-name-already-in-use/138556",
+    "https://www.github.com/riotkit-org/riotkit-harbor/issues/18",
+    "https://www.github.com/docker/compose/issues/11695",
+    "https://www.github.com/docker/compose/issues/5240",
+    "https://appwrite.io/threads/1123285326857785394",
+    "https://www.github.com/docker/compose/issues/1573",
+    "https://dev.to/ossan/the-return-of-the-living-dead-a-docker-spin-off-25bk",
+    "https://forums.docker.com/t/container-name-already-in-use/140176",
+    "https://www.github.com/docker/compose/issues/1680",
+    "https://forums.docker.com/t/docker-compose-use-multiple-containers-from-the-same-image/84552"
+   ]
+  },
+  {
+   "query": "compose_project_name",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://docs.docker.com/compose/how-tos/project-name/",
+    "https://docs.docker.com/compose/project-name/",
+    "https://code.visualstudio.com/remote/advancedcontainers/set-docker-compose-project-name",
+    "https://www.github.com/compose-spec/compose-spec/issues/106",
+    "https://www.github.com/compose-spec/compose-go/issues/240",
+    "https://matsuand.github.io/docker.docs-ja/compose/how-tos/project-name",
+    "https://github-redirect.dependabot.com/docker/compose/issues/3431",
+    "https://gitlab.developers.cam.ac.uk/uis/devops/webapp-boilerplate/-/merge_requests/30",
+    "https://pkg.go.dev/github.com/kelda/compose-go/cli",
+    "https://support.hashicorp.com/hc/en-us/articles/23753642432787-TFE-FDO-WARN-0000-The-COMPOSE-PROJECT-NAME-variable-is-not-set"
+   ]
+  },
+  {
+   "query": "git worktrees tool",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://web.mit.edu/git/git-doc/git-worktree.html",
+    "https://web.mit.edu/git/www/git-worktree.html",
+    "https://manpages.debian.org/experimental/git-man/git-worktree.1.en.html",
+    "https://github.com/GongSakura/worktree",
+    "https://www.kernel.org/pub/software/scm/git/docs/git-worktree.html",
+    "https://man.archlinux.org/man/extra/git/git-worktree.1.en",
+    "https://manpages.debian.org/testing/git-man/git-worktree.1.en.html",
+    "https://git-scm.com/docs/git-worktree/2.29.0",
+    "https://www.npmjs.com/package/%40kanamara%2Fworktree",
+    "https://man7.org/linux/man-pages/./man1/git-worktree.1.html"
+   ]
+  },
+  {
+   "query": "git worktrees manager",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://github.com/franck/git_worktree_manager",
+    "https://web.mit.edu/git/www/git-worktree.html",
+    "https://man.archlinux.org/man/extra/git/git-worktree.1.en",
+    "https://web.mit.edu/git/git-doc/git-worktree.html",
+    "https://manpages.debian.org/testing/git-man/git-worktree.1.en.html",
+    "https://www.kernel.org/pub/software/scm/git/docs/git-worktree.html",
+    "https://www.raycast.com/philstainer/git-worktrees.md",
+    "https://docs.rs/crate/git-repo-manager/0.10.0/source/docs/src/worktree_working.md",
+    "https://github.com/GongSakura/worktree",
+    "https://docs.Oracle.com/cd/E88353_01/html/E37839/git-worktree-1.html"
+   ]
+  },
+  {
+   "query": "git worktree helper",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://pypi.org/project/gwork",
+    "https://git-scm.com/docs/git-worktree",
+    "https://github.com/timvw/wt",
+    "https://web.mit.edu/git/www/git-worktree.html",
+    "https://git-scm.com/docs/git-worktree/2.42.1",
+    "https://web.mit.edu/git/git-doc/git-worktree.html",
+    "https://github.com/coderhs/wt",
+    "https://man7.org/linux/man-pages/./man1/git-worktree.1.html",
+    "https://www.kernel.org/pub/software/scm/git/docs/git-worktree.html",
+    "https://www.kernel.org/pub/scm/git/git-htmldocs.git/tree/git-worktree.txt"
+   ]
+  },
+  {
+   "query": "git worktrees cli",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://github.com/glevski/wt",
+    "https://pypi.org/p/git-worktree-cli",
+    "https://github.com/fnebenfuehr/worktree-cli",
+    "https://docs.rs/crate/worktrunk/0.57.0/source/docs/static/faq.md",
+    "https://vk.ru/@github_daily-rss-1714609803-2025443785",
+    "https://docs.rs/crate/worktrunk/0.1.10",
+    "https://docs.cline.bot/cline-cli/samples/worktree-workflows",
+    "https://lib.rs/crates/gwtx",
+    "https://awesome.ecosyste.ms/projects/github.com%2Fburglekitt%2Fworktree",
+    "https://awesome.ecosyste.ms/projects/github.com%2Fshutootaki%2Fgwm"
+   ]
+  },
+  {
+   "query": "cursor worktree setup script",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://cursor.com/docs/configuration/worktrees.md",
+    "https://cursor.com/docs/configuration/worktrees",
+    "https://github.com/ozeron/wtree",
+    "https://forum.cursor.com/t/how-to-work-with-worktrees/159255.md",
+    "https://github.com/mark-hingston/treehouse-worktree",
+    "https://github.com/REN-100/git-worktree-runner",
+    "https://gist.github.com/davej/a43caf453bcba02ae56041f190a7601e",
+    "https://forum.cursor.com/t/worktrees-json-does-not-work-macos/148649",
+    "https://forum.cursor.com/t/wortrees-setup-doesnt-run-on-single-model-wortree-creation/151412",
+    "https://skillsmp.com/skills/robinebers-skills-skills-worktree-setup-skill-md"
+   ]
+  },
+  {
+   "query": "claude code worktreeinclude",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://code.claude.com/docs/ja/worktrees.md",
+    "https://github.com/anthropics/claude-code/issues/15327",
+    "https://code.claude.com/docs/ko/worktrees.md",
+    "https://posthog.com/docs/posthog-code/worktrees.md",
+    "https://gist.github.com/owainlewis/58ee5ef6c0ac24db4db9c4e71f01ae94",
+    "https://awesome.ecosyste.ms/projects/github.com%2Fbastos%2Fdot-worktreeinclude",
+    "https://posthog.com/docs/posthog-code/worktrees",
+    "https://azukiazusa.dev/blog/claude-code-worktree-worktreeinclude-gitignore.md",
+    "https://betterstack.com/community/guides/ai/git-worktrees-claude/",
+    "https://azukiazusa.dev/en/blog/claude-code-worktree-worktreeinclude-gitignore"
+   ]
+  },
+  {
+   "query": "codex worktree hooks",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://learn.chatgpt.com/codex/hooks.md",
+    "https://developers.openai.com/codex/hooks.md",
+    "https://learn.chatgpt.com/docs/hooks?site_locale=en",
+    "https://developers.openai.com/codex/hooks",
+    "https://docs.rs/worktree-io/0.7.1/src/worktree_io/hooks.rs.html",
+    "https://docs.rs/worktree-io/0.12.0/src/worktree_io/hooks.rs.html",
+    "https://hashnode.com/posts/how-i-run-claude-code-and-codex-side-by-side/6b1a7f6f526cb7d88d85175e/comment/6b1ab5b1f061012fa55072d5.md",
+    "https://buttondown.com/dgalarza/archive/extending-claude-codes-native-worktree-support/",
+    "https://buttondown.com/practical-ai/archive/extending-claude-codes-native-worktree-support/",
+    "https://towardsdatascience.com/put-your-own-logic-inside-the-codex-agentic-loop/"
+   ]
+  },
+  {
+   "query": "one database per git worktree",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://dev.to/owaincodes/umbraco-features-with-claude-worktrees-5b3e",
+    "https://github.com/earthcomfy/git-db",
+    "https://pypi.org/project/db-git/0.1.0/",
+    "https://github.com/tokenbooks/wt",
+    "https://github.com/andreisilva1/binky",
+    "https://github.com/franck/git_worktree_manager",
+    "https://github.com/Yab8702/branchdb",
+    "https://hashnode.com/posts/claude-code-worktrees-still-share-your-database-here-s-how-i-fixed-it/6b1bf156fe863c21560708b4.md",
+    "https://neon.com/guides/git-worktrees-neon-branching",
+    "https://dev.to/maverickdotdev/we-ditched-worktrees-for-claude-code-heres-what-we-use-instead-5b22"
+   ]
+  },
+  {
+   "query": "docker compose per branch",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://damln.com/tools/resources/docker-compose-per-branch",
+    "https://dev.to/nandorholozsnyak/local-development-environments-per-git-branches-with-docker-compose-2k6o",
+    "https://awesome.ecosyste.ms/projects/github.com%2Fmarcinhlybin%2Fdocker-env",
+    "https://forums.docker.com/t/docker-compose-up-picking-my-last-successfully-executed-container-name/96844",
+    "https://gitlab.com/megabyte-labs/templates/docker-compose/-/branches/all",
+    "https://docs.docker.com/reference/cli/docker/compose.md",
+    "https://gitlab.com/megabyte-labs/templates/docker-compose/-/branches",
+    "https://gitlab.com/rethianita/docker-compose/-/branches/all",
+    "https://docs.docker.com/reference/cli/docker/compose/",
+    "https://medium.com/@laszlocph/mastering-test-environments-with-docker-6124308097"
+   ]
+  },
+  {
+   "query": "conductor docker compose port conflict",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://www.github.com/edgexfoundry/edgex-compose/issues/430",
+    "https://gitlab.com/prod-manager/prod-manager/issues/151",
+    "https://hub.docker.com/r/upstreamyard/conductor",
+    "https://kaweah.freedombox.rocks/kiwix/content/stackoverflow.com_en_all_2023-11/questions/55270141/netflix-conductor-server-local-docker-container-is-unhealthy",
+    "https://kiwix.lema.org/stackoverflow.com_en_all_2023-11/questions/55270141/netflix-conductor-server-local-docker-container-is-unhealthy",
+    "https://r2r-docs.sciphi.ai/documentation/deployment/troubleshooting/port_conflicts",
+    "https://forums.docker.com/t/problem-with-conflicts-with-docker-and-virtual-linux-server-using-the-same-port/128666",
+    "https://forums.docker.com/t/what-i-did-wrong-in-my-docker-compose-yml-getting-port-conflict/72214",
+    "https://github.com/nucleuscloud/neosync/issues/1964",
+    "https://forums.docker.com/t/error-with-dokcer-compose/152245.md"
+   ]
+  },
+  {
+   "query": "git worktree postgres",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://www.enterprisedb.com/index.php/blog/developing-many-versions-postgresql-once",
+    "https://enterprisedb.com/blog/developing-many-versions-postgresql-once",
+    "https://www.2ndquadrant.com/en/?p=28972",
+    "https://neon.com/guides/git-worktrees-neon-branching",
+    "https://xata.io/blog/my-git-worktree-setup-using-worktrunk-and-caddy",
+    "https://wiki.postgresql.org/wiki/Committing_with_Git",
+    "https://wiki.postgresql.org/wiki/Working_with_GIT",
+    "https://www.jetbrains.com/help/datagrip/2026.3/use-git-worktrees.html",
+    "https://www.jetbrains.com/help/datagrip/use-git-worktrees.html",
+    "https://man7.org/linux/man-pages/./man1/git-worktree.1.html"
+   ]
+  },
+  {
+   "query": "run multiple claude code agents with docker compose",
+   "our_position": null,
+   "our_url": null,
+   "top10": [
+    "https://www.docker.com/?p=86679",
+    "https://www.docker.com/blog/building-ai-teams-docker-sandboxes-agent/",
+    "https://www.sitepoint.com/multi-agent-ai-development-architecture/",
+    "https://cdn.jsdelivr.net/npm/@sparkleideas/agentic-flow@2.0.2-alpha-patch.30/agentic-flow/docs/guides/agent-sdk.md",
+    "https://docs.rs/crate/room-sandbox/1.2.0/source/src/docker.rs",
+    "https://docs.docker.com/ai/cagent/",
+    "https://www.docker.com/blog/run-claude-code-with-docker/",
+    "https://www.docker.com/?p=88831",
+    "https://www.docker.com/?p=86891",
+    "https://www.docker.com/blog/a-virtual-agent-team-at-docker-how-the-coding-agent-sandboxes-team-uses-a-fleet-of-agents-to-ship-faster/"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+  "updated": "2026-12-19",
+  "site": "https://www.worktree-compose.com",
+  "ours": [
+    "worktree-compose.com",
+    "github.com/mostafasudo/worktree-compose",
+    "npmjs.com/package/worktree-compose",
+    "dev.to/mostafasudo",
+    "mostafasudo.hashnode.dev",
+    "producthunt.com/products/worktree-compose"
+  ],
+  "clusters": [
+    {
+      "id": "brand",
+      "page": "/",
+      "queries": [
+        "worktree-compose",
+        "wtc worktree compose"
+      ]
+    },
+    {
+      "id": "compose-in-worktrees",
+      "page": "/guides/git-worktree-docker-compose",
+      "queries": [
+        "git worktree docker compose",
+        "git worktree with docker compose",
+        "docker compose git worktree",
+        "git worktrees docker",
+        "docker compose per branch",
+        "run multiple instances of docker compose",
+        "docker compose multiple instances different ports"
+      ]
+    },
+    {
+      "id": "port-conflict",
+      "page": "/guides/port-is-already-allocated",
+      "queries": [
+        "git worktree port",
+        "git worktree port conflict",
+        "docker compose port already allocated"
+      ]
+    },
+    {
+      "id": "container-name",
+      "page": "/guides/container-name-already-in-use",
+      "queries": [
+        "docker compose container name conflict"
+      ]
+    },
+    {
+      "id": "project-name",
+      "page": "/guides/compose-project-name-per-worktree",
+      "queries": [
+        "compose_project_name",
+        "docker compose project name"
+      ]
+    },
+    {
+      "id": "database",
+      "page": "/guides/database-per-git-worktree",
+      "queries": [
+        "git worktree database",
+        "git worktree db",
+        "one database per git worktree",
+        "git worktree postgres"
+      ]
+    },
+    {
+      "id": "env-files",
+      "page": "/guides/env-files-in-git-worktrees",
+      "queries": [
+        "git worktree copy env file",
+        "git worktrees env files",
+        "git worktree untracked files",
+        "git worktree with .env"
+      ]
+    },
+    {
+      "id": "parallel-agents",
+      "page": "/guides/parallel-ai-coding-agents",
+      "queries": [
+        "git worktrees for parallel agents",
+        "git worktrees for ai agents",
+        "git worktrees for multiple claude sessions",
+        "how to run multiple claude code agents in parallel",
+        "can i run multiple claude code sessions in parallel",
+        "run multiple claude code agents with docker compose",
+        "git worktrees mcp"
+      ]
+    },
+    {
+      "id": "claude-code",
+      "page": "/agents/claude-code",
+      "queries": [
+        "claude code worktree docker",
+        "claude code git worktree docker",
+        "claude code worktreeinclude"
+      ]
+    },
+    {
+      "id": "cursor",
+      "page": "/agents/cursor",
+      "queries": [
+        "git worktrees with cursor",
+        "cursor worktree setup script"
+      ]
+    },
+    {
+      "id": "codex",
+      "page": "/agents/codex",
+      "queries": [
+        "git worktrees with codex",
+        "codex worktree hooks"
+      ]
+    },
+    {
+      "id": "conductor",
+      "page": "/agents/conductor",
+      "queries": [
+        "conductor docker compose port conflict"
+      ]
+    },
+    {
+      "id": "gemini-cli",
+      "page": "/agents/gemini-cli",
+      "queries": [
+        "git worktree gemini cli"
+      ]
+    },
+    {
+      "id": "copilot-cli",
+      "page": "/agents/copilot-cli",
+      "queries": [
+        "git worktrees copilot cli"
+      ]
+    },
+    {
+      "id": "opencode",
+      "page": "/agents/opencode",
+      "queries": [
+        "git worktrees opencode"
+      ]
+    },
+    {
+      "id": "kiro",
+      "page": "/guides/parallel-ai-coding-agents",
+      "queries": [
+        "git worktrees kiro"
+      ]
+    },
+    {
+      "id": "devcontainers-sandboxes",
+      "page": "/compare/devcontainers",
+      "queries": [
+        "git worktrees devcontainer",
+        "docker sandbox git worktree"
+      ]
+    },
+    {
+      "id": "tools",
+      "page": "/",
+      "queries": [
+        "git worktrees tool",
+        "git worktrees manager",
+        "git worktree helper",
+        "git worktrees cli"
+      ]
+    }
+  ]
+}

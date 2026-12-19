@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-19",
+  "note": "Spot checks run in a real browser after the 46 pages went live (positions can't reflect them yet). Google results are from a signed-in browser with pws=0, so some personalisation may remain; treat them as a lower bound on how far we are from neutral results, not as fact.",
+  "google": {
+    "worktree-compose": 1,
+    "git worktree docker compose": 1,
+    "docker compose git worktree": 1,
+    "git worktree with docker compose": 1,
+    "git worktree port": null,
+    "git worktree database": null,
+    "git worktree copy env file": null,
+    "claude code worktree docker": null,
+    "git worktrees for parallel agents": null,
+    "docker compose port already allocated": null,
+    "git worktrees tool": null
+  },
+  "bing": {
+    "worktree-compose": 1,
+    "git worktree docker compose": null,
+    "docker compose git worktree": null,
+    "git worktree port": null,
+    "git worktree database": null,
+    "claude code worktree docker": null,
+    "docker compose port already allocated": null,
+    "git worktrees for ai agents": null
+  }
+}
