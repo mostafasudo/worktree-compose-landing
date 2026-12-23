@@ -125,3 +125,16 @@ test("agents are told to use wtc exec, not docker exec with a container name", (
   assert.match(exec.desc, /docker exec web copied from a project's scripts reaches the main checkout's container/);
   assert.match(skill, /Use `wtc exec` \/ `wtc logs` \/ `wtc compose`, not `docker exec <name>`/);
 });
+
+test("the first screen stays short, and the search wording stays on the page as visible text", () => {
+  const page = read("src/app/page.tsx").replace(/\s+/g, " ");
+  const hero = page.slice(page.indexOf('<header className="hero">'), page.indexOf("</header>"));
+  const h1 = hero.slice(hero.indexOf("<h1"), hero.indexOf("</h1>"));
+  assert.match(h1, /A stack per/);
+  assert.match(h1, /Docker Compose for git worktrees, without port conflicts\./);
+  assert.doesNotMatch(hero, /className="lead"/);
+  const body = page.slice(page.indexOf('<main id="main">'));
+  for (const words of ["Run one Docker Compose project in several git worktrees", "port is already allocated", "one per AI coding agent"]) {
+    assert.ok(body.includes(words), words);
+  }
+});

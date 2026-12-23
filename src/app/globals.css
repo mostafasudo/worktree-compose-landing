@@ -35,6 +35,7 @@
   --step-head: clamp(1.75rem, 1rem + 2.4vw, 3rem);
   --step-row: clamp(2.125rem, 1rem + 3.9vw, 4.5rem);
   --step-display: clamp(3.75rem, 12.5vw, 12.5rem);
+  --step-hero: clamp(3.25rem, 1.4rem + 7.8vw, 9.5rem);
 
   --margin: 24px;
   --gap-section: clamp(7rem, 4rem + 9vw, 13rem);
@@ -250,8 +251,8 @@ h2 code {
   gap: 18px;
   min-height: 60px;
   padding: 16px 20px 16px 22px;
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--surface-2);
+  color: var(--ink);
   cursor: pointer;
   text-align: left;
   max-width: 100%;
@@ -280,6 +281,7 @@ h2 code {
 @media (hover: hover) and (pointer: fine) {
   .install:hover {
     background: var(--accent);
+    color: var(--accent-ink);
   }
 }
 
@@ -403,10 +405,10 @@ h2 code {
 /* ------------------------------------------------------------------ hero */
 
 .hero {
-  min-height: 100svh;
+  min-height: 92svh;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  padding: 22px var(--margin) 28px;
+  padding: 22px var(--margin) 40px;
   max-width: 1600px;
   margin-inline: auto;
 }
@@ -450,72 +452,55 @@ h2 code {
 }
 
 .hero-title {
-  align-self: start;
-  margin-top: 13svh;
-  font-size: var(--step-display);
+  align-self: center;
+  padding-block: 48px;
+  font-size: var(--step-hero);
   font-weight: 500;
-  line-height: 0.86;
-  letter-spacing: -0.055em;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
 }
 .hero-title .line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
 .hero-title .line > span {
   display: block;
 }
-.hero-title .line-2 {
-  text-align: right;
+/* The one supporting line, part of the h1. */
+.hero-sub {
+  display: block;
+  margin-top: 1.4em;
+  font-size: var(--step-lead);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--muted);
 }
 
 .hero-foot {
   display: flex;
-  align-items: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 40px;
-  margin-top: 48px;
-}
-.hero-foot .lead {
-  max-width: 50ch;
+  gap: 24px 40px;
 }
 .hero-meta {
-  margin-top: 14px;
-  font-size: var(--step-small);
-  color: var(--muted);
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 18px;
-}
-.hero-meta a {
-  color: var(--ink);
-}
-.hero-action {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 10px;
-  min-width: 0;
-}
-.hero-action p {
+  gap: 4px 24px;
   font-size: var(--step-small);
   color: var(--muted);
 }
-
-@media (max-width: 1023px) {
-  .hero-foot {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
-  }
-  .hero-action {
-    align-items: flex-start;
-  }
-  .hero-title {
-    font-size: 15.5vw;
-    margin-top: 15svh;
+.hero-meta a {
+  padding-block: 8px;
+  text-decoration: none;
+  transition: color var(--t-hover) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-meta a:hover {
+    color: var(--ink);
   }
 }
 
@@ -524,27 +509,18 @@ h2 code {
     display: none;
   }
   .hero {
+    min-height: 88svh;
     padding-top: 16px;
-    padding-bottom: 20px;
-  }
-  .hero-title {
-    margin-top: 11svh;
-    font-size: 16.4vw;
-    line-height: 0.9;
-  }
-  .hero-title .line-2 {
-    text-align: left;
+    padding-bottom: 28px;
   }
   .hero-foot {
     flex-direction: column;
     align-items: stretch;
-    gap: 22px;
+    flex-wrap: nowrap;
+    gap: 14px;
   }
-  .hero-foot .lead {
-    font-size: 1.0625rem;
-  }
-  .hero-action {
-    align-items: stretch;
+  .hero-meta {
+    justify-content: space-between;
   }
   .install {
     justify-content: space-between;
@@ -581,6 +557,19 @@ h2 code {
   height: auto;
   aspect-ratio: 16 / 9;
   background: var(--bg);
+}
+/* What the first screen used to explain, under the video that shows it. */
+.demo-why {
+  margin-top: 40px;
+  max-width: 58ch;
+  color: var(--muted);
+}
+@media (max-width: 767px) {
+  .demo-why {
+    margin-top: 28px;
+    font-size: var(--step-body);
+    line-height: 1.5;
+  }
 }
 @media (max-width: 899px) {
   .demo {
@@ -931,17 +920,7 @@ h2 code {
   }
 }
 
-/* ------------------------------------------------------------------ hero kicker, questions */
-
-.hero-kicker {
-  display: block;
-  margin-bottom: 0.6em;
-  font-size: var(--step-lead);
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
-  color: var(--muted);
-}
+/* ------------------------------------------------------------------ questions */
 
 .faq {
   margin-top: var(--gap-section);

@@ -11,7 +11,6 @@ import { faqPage, ld } from "./lib/jsonld";
 import { SITE } from "./lib/llms";
 
 const REPO = "https://github.com/mostafasudo/worktree-compose";
-const NPM = "https://www.npmjs.com/package/worktree-compose";
 const DEVHUNT = "https://devhunt.org/tool/worktree-compose";
 const DOCS = `${REPO}/blob/main/docs/README.md`;
 
@@ -74,43 +73,27 @@ export default function Home() {
         </nav>
 
         <h1 className="hero-title">
-          <span className="hero-kicker" data-rise style={i(0)}>
-            Docker Compose for git worktrees, without port conflicts:
-          </span>{" "}
           <span className="line">
             <span style={i(0)}>A stack per</span>
           </span>{" "}
-          <span className="line line-2">
+          <span className="line">
             <span style={i(1)}>worktree.</span>
+          </span>{" "}
+          <span className="hero-sub" data-rise style={i(0)}>
+            Docker Compose for git worktrees, without port conflicts.
           </span>
         </h1>
 
-        <div className="hero-foot">
-          <div>
-            <p className="lead" data-rise style={i(0)}>
-              Run one Docker Compose project in several git worktrees, one per AI coding agent, and the second
-              stack hits &ldquo;port is already allocated&rdquo;, container name conflicts and the first one&rsquo;s
-              database. wtc gives every worktree its own ports, containers, database and <code>.env</code>, from the
-              compose file you already have.
-            </p>
-            <p className="hero-meta" data-rise style={i(1)}>
-              <a href={DEVHUNT} className="link" target="_blank" rel="noopener noreferrer">
-                #1 Product of the Week on DevHunt
-              </a>
-              <a href={REPO} className="link" target="_blank" rel="noopener noreferrer">
-                Star it on GitHub
-              </a>
-              <a href={NPM} className="link" target="_blank" rel="noopener noreferrer">
-                worktree-compose on npm
-              </a>
-            </p>
-          </div>
-          <div className="hero-action" data-rise style={i(2)}>
-            <InstallButton command={INSTALL} />
-            <p>
-              then <code>wtc start</code> in any repo with worktrees
-            </p>
-          </div>
+        <div className="hero-foot" data-rise style={i(1)}>
+          <InstallButton command={INSTALL} />
+          <p className="hero-meta">
+            <a href={REPO} target="_blank" rel="noopener noreferrer">
+              Star it on GitHub
+            </a>
+            <a href={DEVHUNT} target="_blank" rel="noopener noreferrer">
+              #1 Product of the Week on DevHunt
+            </a>
+          </p>
         </div>
       </header>
 
@@ -128,6 +111,12 @@ export default function Home() {
               </p>
             </div>
             <DemoVideo />
+            <p className="demo-why lead" data-reveal>
+              Run one Docker Compose project in several git worktrees, one per AI coding agent, and the second
+              stack hits &ldquo;port is already allocated&rdquo;, container name conflicts and the first one&rsquo;s
+              database. wtc gives every worktree its own ports, containers, database and <code>.env</code>, from the
+              compose file you already have.
+            </p>
           </div>
         </section>
 
