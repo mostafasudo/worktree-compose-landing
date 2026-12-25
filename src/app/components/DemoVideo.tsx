@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 // The explainer (public/wtc-explainer.mp4), rendered from the HyperFrames
 // project in video/ (source, BRIEF.md, SPEC.md, REVIEW.md; video/deliver.sh
-// writes the mp4 and the poster). It autoplays muted and loops; with reduced
+// writes the mp4, without its first 12 s, and the poster). It autoplays muted and loops; with reduced
 // motion it stays paused on the poster.
 
 export function DemoVideo() {
@@ -36,7 +36,7 @@ export function DemoVideo() {
       style={{ ["--i" as string]: 2 }}
     >
       <source src="/wtc-explainer.mp4" type="video/mp4" />
-      Your browser cannot play this video. <a href="/wtc-explainer.mp4">Download the explainer (MP4, 6 MB)</a>.
+      Your browser cannot play this video. <a href="/wtc-explainer.mp4">Download the explainer (MP4, 4 MB)</a>.
     </video>
   );
 }

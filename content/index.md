@@ -18,7 +18,7 @@ Without installing: `npx worktree-compose start --wait`. Never `npx wtc`: an unr
 
 Every worktree still talks to the same dev database. One branch runs a migration, and the others are on a schema their code doesn't know, often with no error that says why. wtc gives each worktree its own. No more "port is already allocated" or container name conflicts either.
 
-The demo shows the whole loop in 46 seconds: four agents in four git worktrees, each with its own Compose stack. Compare them live, promote the winner into main with `wtc promote`, then clean up with `wtc clean`.
+The demo shows the whole loop in 34 seconds: four agents in four git worktrees, each with its own Compose stack. Compare them live, promote the winner into main with `wtc promote`, then clean up with `wtc clean`.
 
 ## No config, no edits to your compose file
 

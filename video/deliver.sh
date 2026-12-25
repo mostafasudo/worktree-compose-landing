@@ -52,6 +52,18 @@ still clean 39.8
 ffmpeg -hide_banner -loglevel error -y -ss 20.6 -i "$OUT" -frames:v 1 -q:v 2 \
   "$PUBLIC/wtc-explainer-poster.jpg"
 
+# The page leads with the shared database, so its cut starts at "Four agents,
+# four worktrees": the first 12 s tell the port clash story. Set FROM=0 to keep
+# the whole video.
+FROM="${FROM:-12}"
+if [ "$FROM" != 0 ]; then
+  CUT="$(mktemp -d)/cut.mp4"
+  ffmpeg -hide_banner -loglevel error -y -ss "$FROM" -i "$OUT" -map 0:v:0 -map 0:a:0 \
+    -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -af "afade=t=in:d=0.4" -c:a aac -b:a 160k \
+    -metadata comment="$MUSIC_CREDIT" -movflags +faststart "$CUT"
+  mv "$CUT" "$OUT"
+fi
+
 if [ -n "$GIF" ]; then
   PAL="$(mktemp -t wtc-palette).png"
   FILTERS="fps=12,scale=820:-1:flags=lanczos"
