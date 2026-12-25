@@ -127,8 +127,8 @@ export default function Home() {
               No config, no edits to your compose file
             </h2>
             <p data-reveal style={i(1)}>
-              Each worktree gets its own Compose project and database volume, and a copy of <code>.env</code> with
-              its <code>localhost</code> ports pointed at them, so a migration you run there stays there. A new
+              Each worktree gets its own Compose project and database volume, and its <code>.env</code> points at
+              them, so a migration you run there stays there. A new
               database starts empty: run your migrations, or use <code>wtc start --seed</code> to begin with a copy
               of main&rsquo;s data. Hardcoded ports and <code>container_name</code> are remapped at runtime. Works
               with Docker Compose v2, Podman, OrbStack, Colima and Kiri.{" "}

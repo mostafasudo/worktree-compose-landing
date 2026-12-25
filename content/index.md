@@ -22,7 +22,7 @@ The demo shows the whole loop in 46 seconds: four agents in four git worktrees, 
 
 ## No config, no edits to your compose file
 
-Each worktree gets its own Compose project and database volume, and a copy of `.env` with its `localhost` ports pointed at them, so a migration you run there stays there. A new database starts empty: run your migrations, or use `wtc start --seed` to begin with a copy of main's data. Hardcoded ports and `container_name` are remapped at runtime. Works with Docker Compose v2, Podman, OrbStack, Colima and Kiri. Every command: https://www.worktree-compose.com/docs
+Each worktree gets its own Compose project and database volume, and its `.env` points at them, so a migration you run there stays there. A new database starts empty: run your migrations, or use `wtc start --seed` to begin with a copy of main's data. Hardcoded ports and `container_name` are remapped at runtime. Works with Docker Compose v2, Podman, OrbStack, Colima and Kiri. Every command: https://www.worktree-compose.com/docs
 
 ## Parallel AI coding agents run their own stacks
 
