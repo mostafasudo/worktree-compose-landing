@@ -111,8 +111,8 @@ export const CLAUDE_MCP_ADD = "claude mcp add --scope user wtc -- wtc mcp";
 export type Faq = { q: string; a: string; href: string; more: string };
 
 /**
- * The questions people search for, answered in the words they search with.
- * Shown on the page, in its FAQPage schema, in /index.md and in /llms.txt.
+ * The questions people search for, answered in full in the words they search
+ * with, for /llms.txt and /index.md. The home page shows HOME_FAQ instead.
  */
 export const FAQ: Faq[] = [
   {
@@ -156,5 +156,42 @@ export const FAQ: Faq[] = [
     a: "It is free and MIT licensed. It needs Node.js 20 or newer, Git 2.17 or newer, and Docker with Compose v2 or Podman, and works with Docker Desktop, OrbStack, Colima and Kiri. Install it with npm install -g worktree-compose, or run npx worktree-compose without installing.",
     href: "/compare/docker-compose-project-name",
     more: "Compared with docker compose -p",
+  },
+];
+
+/**
+ * What the home page shows, and what its FAQPage schema says: one or two short
+ * lines each. The detail is on the page each answer links to.
+ */
+export const HOME_FAQ: Faq[] = [
+  {
+    q: "Does every worktree get its own database?",
+    a: "Yes. It starts empty, or as a copy of main's data with --seed.",
+    href: "/guides/database-per-git-worktree",
+    more: "One database per worktree",
+  },
+  {
+    q: "What happens to my .env?",
+    a: "wtc copies it from main and points its localhost ports at the worktree.",
+    href: "/guides/env-files-in-git-worktrees",
+    more: ".env files in worktrees",
+  },
+  {
+    q: "Does it change my compose file?",
+    a: "No. Hardcoded ports and container names are remapped at runtime.",
+    href: "/docs/start",
+    more: "What wtc start does",
+  },
+  {
+    q: "What does it need?",
+    a: "Node.js 20+, Git 2.17+, and Docker with Compose v2 or Podman. OrbStack, Colima and Kiri work too.",
+    href: "/guides/git-worktree-docker-compose",
+    more: "Docker Compose in git worktrees",
+  },
+  {
+    q: "What does it cost?",
+    a: "Nothing. It is free and MIT licensed.",
+    href: "/compare",
+    more: "How it compares",
   },
 ];
