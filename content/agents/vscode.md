@@ -68,7 +68,7 @@ Started inside a worktree, the server's tools act on that worktree's stack:
 4. `wtc_logs` shows why a service failed.
 5. `wtc_down` removes the stack and its volumes.
 
-`wtc_down`, `wtc_clean`, `wtc_promote` and `wtc_prune` are annotated as destructive, so a client can ask before running them.
+`wtc_exec`, `wtc_stop`, `wtc_restart`, `wtc_down`, `wtc_clean`, `wtc_promote` and `wtc_prune` are annotated as destructive, so a client can ask before running them.
 
 ## Before Worktree Cleanup
 

@@ -66,7 +66,7 @@ Inside a worktree, `wtc restart` acts on that worktree. From the main checkout, 
 |-|-----------|---------------------|-----------|
 | `wtc restart` | stopped, then started; changed services recreated | kept | kept |
 
-The stack keeps its ports. The MCP tool `wtc_restart` does the same as `wtc restart --wait` and is marked not destructive.
+The stack keeps its ports. The MCP tool `wtc_restart` does the same as `wtc restart --wait` and is marked destructive so clients can ask before interrupting running services; volumes are kept.
 
 ## Related commands
 

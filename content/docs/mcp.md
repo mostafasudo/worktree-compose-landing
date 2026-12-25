@@ -81,11 +81,11 @@ The usual loop: `wtc_start` (returns when the stack is ready, with its ports), `
 | Tool | Parameters | What it does | Safety |
 |------|-----------|--------------|--------|
 | `wtc_start` | `indices`, `all`, `services`, `allServices`, `wait` (default true), `waitTimeoutSeconds` (default 300), `seed`, `build` (default true), `envFile`, `workspaces` | Same as `wtc start --wait`; the last content item is JSON with the started stacks and their ports | not destructive |
-| `wtc_stop` | `indices`, `all` | Same as `wtc stop` | not destructive |
-| `wtc_restart` | same as `wtc_start` | Same as `wtc restart --wait` | not destructive |
+| `wtc_stop` | `indices`, `all` | Same as `wtc stop` | **destructive**: stops running services; keeps containers and volumes |
+| `wtc_restart` | same as `wtc_start` | Same as `wtc restart --wait` | **destructive**: stops running services and recreates changed ones; keeps volumes |
 | `wtc_down` | `indices`, `all`, `keepVolumes` | Same as `wtc down` | **destructive**: deletes the stack's volumes |
 | `wtc_list` | `indices` | The JSON array of `wtc list --json` | read-only |
-| `wtc_exec` | `service`, `command` (string array), `worktree`, `timeoutSeconds` (default 600) | Runs the command in the running service container, no TTY, no shell; returns its exit code and output tail | changes only the worktree's own stack |
+| `wtc_exec` | `service`, `command` (string array), `worktree`, `timeoutSeconds` (default 600) | Runs the command in the running service container, no TTY, no shell; returns its exit code and output tail | **destructive**: the command can delete data in the container or reach the network |
 | `wtc_logs` | `services`, `worktree`, `tail` (default 100), `since` | The end of the stack's logs | read-only |
 | `wtc_promote` | `index`, `force` | Same as `wtc promote`, into the checkout the server runs in | **destructive**: overwrites and deletes files |
 | `wtc_clean` | `force`, `keepWorktrees`, `dryRun`, `sweep` | Same as `wtc clean` | **destructive**: deletes volumes, removes worktrees |
@@ -113,4 +113,4 @@ An older `wtc`, often a cached install the client started, met a registry writte
 
 ### Can an agent delete my data through the MCP server?
 
-`wtc_down`, `wtc_clean`, `wtc_prune` and `wtc_promote` are destructive and annotated that way, so clients can ask before running them. `wtc_stop`, `wtc_start` and `wtc_restart` keep volumes, and `wtc_exec` changes only the worktree's own stack.
+`wtc_exec`, `wtc_stop`, `wtc_restart`, `wtc_down`, `wtc_clean`, `wtc_prune` and `wtc_promote` are annotated as destructive, so clients can ask before running them. `wtc_exec` runs any command in a service container, which can delete data there. `wtc_stop`, `wtc_start` and `wtc_restart` keep volumes.

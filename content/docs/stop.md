@@ -48,7 +48,7 @@ Nothing is deleted. The stack keeps its index, its ports and its compose project
 
 ## In the MCP server
 
-The MCP tool `wtc_stop` does the same as `wtc stop` and takes `indices` and `all`. It is marked not destructive: containers and volumes are kept. See [wtc mcp](/docs/mcp).
+The MCP tool `wtc_stop` does the same as `wtc stop` and takes `indices` and `all`. It is marked destructive so clients can ask before stopping running services; containers and volumes are kept. See [wtc mcp](/docs/mcp).
 
 ## Related commands
 
