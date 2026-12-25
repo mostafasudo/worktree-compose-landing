@@ -7,7 +7,12 @@ import { allPages } from "../lib/pages";
 export const revalidate = 86400;
 
 export async function GET() {
-  const res = await fetch(DOCS_RAW, { next: { revalidate } });
+  let res = await fetch(DOCS_RAW, { next: { revalidate } });
+  // GitHub sometimes answers 5xx for a moment; one of those shouldn't fail a deploy.
+  for (let wait = 1000; res.status >= 500 && wait <= 4000; wait *= 2) {
+    await new Promise((done) => setTimeout(done, wait));
+    res = await fetch(DOCS_RAW, { next: { revalidate } });
+  }
   if (!res.ok) throw new Error(`Docs fetch failed: ${res.status} ${DOCS_RAW}`);
   return new Response(buildLlmsFullTxt(await res.text(), allPages().filter((p) => p.section !== "docs")), {
     headers: {

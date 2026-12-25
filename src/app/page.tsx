@@ -80,7 +80,7 @@ export default function Home() {
             <span style={i(1)}>worktree.</span>
           </span>{" "}
           <span className="hero-sub" data-rise style={i(0)}>
-            Docker Compose for git worktrees, without port conflicts.
+            Docker Compose for git worktrees, without port or database conflicts.
           </span>
         </h1>
 
@@ -112,10 +112,10 @@ export default function Home() {
             </div>
             <DemoVideo />
             <p className="demo-why lead" data-reveal>
-              Run one Docker Compose project in several git worktrees, one per AI coding agent, and the second
-              stack hits &ldquo;port is already allocated&rdquo;, container name conflicts and the first one&rsquo;s
-              database. wtc gives every worktree its own ports, containers, database and <code>.env</code>, from the
-              compose file you already have.
+              Run one Docker Compose project in several git worktrees, one per AI coding agent, and they end up
+              on one shared database, where one branch&rsquo;s migration breaks the others, or the second stack hits
+              &ldquo;port is already allocated&rdquo; and container name conflicts. wtc gives every worktree its own
+              database, ports, containers and <code>.env</code>, from the compose file you already have.
             </p>
           </div>
         </section>
@@ -130,7 +130,8 @@ export default function Home() {
               wtc reads the compose file you already have and never edits it. Hardcoded ports and{" "}
               <code>container_name</code> are remapped at runtime, each worktree gets its own Compose project and
               database volume, and <code>.env</code> is copied in with its <code>localhost</code> ports pointed at
-              the worktree. Works with Docker Compose v2, Podman, OrbStack, Colima and Kiri.{" "}
+              the worktree. A new database starts empty: run your migrations, or use <code>wtc start --seed</code> to
+              copy main&rsquo;s data. Works with Docker Compose v2, Podman, OrbStack, Colima and Kiri.{" "}
               <a href={DOCS} className="link" target="_blank" rel="noopener noreferrer">
                 Every command and option is in the docs.
               </a>

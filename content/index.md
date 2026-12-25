@@ -1,6 +1,6 @@
 # worktree-compose (wtc): a Docker Compose stack per git worktree
 
-> Docker Compose for git worktrees, without port conflicts. Run one Docker Compose project in several git worktrees, one per AI coding agent, and the second stack hits "port is already allocated", container name conflicts and the first one's database. wtc gives every worktree its own ports, containers, database and .env, from the compose file you already have.
+> Docker Compose for git worktrees, without port or database conflicts. Run one Docker Compose project in several git worktrees, one per AI coding agent, and they end up on one shared database, where one branch's migration breaks the others, or the second stack hits "port is already allocated" and container name conflicts. wtc gives every worktree its own database, ports, containers and .env, from the compose file you already have.
 
 Source: https://www.worktree-compose.com/
 
@@ -20,7 +20,7 @@ The demo shows the whole loop in 46 seconds: four agents in four git worktrees, 
 
 ## No config, no edits to your compose file
 
-wtc reads the compose file you already have and never edits it. Hardcoded ports and `container_name` are remapped at runtime, each worktree gets its own Compose project and database volume, and `.env` is copied in with its `localhost` ports pointed at the worktree. Works with Docker Compose v2, Podman, OrbStack, Colima and Kiri. Every command: https://www.worktree-compose.com/docs
+wtc reads the compose file you already have and never edits it. Hardcoded ports and `container_name` are remapped at runtime, each worktree gets its own Compose project and database volume, and `.env` is copied in with its `localhost` ports pointed at the worktree. A new database starts empty: run your migrations, or use `wtc start --seed` to copy main's data. Works with Docker Compose v2, Podman, OrbStack, Colima and Kiri. Every command: https://www.worktree-compose.com/docs
 
 ## Parallel AI coding agents run their own stacks
 
