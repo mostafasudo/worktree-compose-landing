@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
-import { CLAUDE_MCP_ADD, COMMANDS, INSTALL, MCP_TOOLS } from "../src/app/lib/content.ts";
+import { CLAUDE_MCP_ADD, COMMANDS, HOME_FAQ, INSTALL, MCP_TOOLS } from "../src/app/lib/content.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
@@ -126,15 +126,28 @@ test("agents are told to use wtc exec, not docker exec with a container name", (
   assert.match(skill, /Use `wtc exec` \/ `wtc logs` \/ `wtc compose`, not `docker exec <name>`/);
 });
 
-test("the first screen stays short, and the search wording stays on the page as visible text", () => {
-  const page = read("src/app/page.tsx").replace(/\s+/g, " ");
-  const hero = page.slice(page.indexOf('<header className="hero">'), page.indexOf("</header>"));
+const home = read("src/app/page.tsx").replace(/\s+/g, " ");
+
+test("the first screen stays short", () => {
+  const hero = home.slice(home.indexOf('<header className="hero">'), home.indexOf("</header>"));
   const h1 = hero.slice(hero.indexOf("<h1"), hero.indexOf("</h1>"));
   assert.match(h1, /A stack per/);
   assert.match(h1, /Docker Compose for git worktrees, without port or database conflicts\./);
   assert.doesNotMatch(hero, /className="lead"/);
-  const body = page.slice(page.indexOf('<main id="main">'));
-  for (const words of ["Run one Docker Compose project in several git worktrees", "port is already allocated", "one per AI coding agent"]) {
-    assert.ok(body.includes(words), words);
-  }
+});
+
+test("the home page names the shared database and the port error first", () => {
+  const demo = home.slice(home.indexOf('id="demo"'), home.indexOf('id="start"'));
+  for (const words of ["migrations", "one shared database", "port is already allocated"]) assert.ok(demo.includes(words), words);
+});
+
+test("no block of text on the home page: the detail belongs in the guides, docs and llms.txt", () => {
+  const words = (s) => s.split(/\s+/).filter(Boolean).length;
+  const body = home.slice(home.indexOf('<main id="main">'));
+  const paragraphs = [...body.matchAll(/<p[ >].*?<\/p>/g)].map((m) =>
+    m[0].replace(/\{" "\}/g, " ").replace(/<[^>]*>/g, ""),
+  );
+  assert.ok(paragraphs.length >= 4, `${paragraphs.length} paragraphs`);
+  for (const p of paragraphs) assert.ok(words(p) <= 25, `${words(p)} words: ${p.trim()}`);
+  for (const f of HOME_FAQ) assert.ok(words(f.a) <= 20, `${words(f.a)} words: ${f.a}`);
 });

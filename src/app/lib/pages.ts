@@ -64,5 +64,5 @@ export const getPage = (section: string, slug: string) =>
 export const isSection = (s: string): s is Section => s in SECTIONS;
 export const href = (p: { section: string; slug: string }) => `/${p.section}/${p.slug}`;
 
-/** The home page's markdown twin, served at /index.md. */
+/** The home page for agents, served at /index.md: the same sections, with the detail the page leaves to the guides. */
 export const homeMarkdown = () => fs.readFileSync(path.join(ROOT, "index.md"), "utf8");

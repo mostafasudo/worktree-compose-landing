@@ -15,6 +15,8 @@ The server works on the git repository of the directory it starts in. It is list
 
 ## Setup
 
+A setup that runs `wtc` needs it on your PATH: `npm install -g worktree-compose`.
+
 **Claude Code**, for every project:
 
 ```bash

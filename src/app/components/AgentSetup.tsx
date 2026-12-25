@@ -158,8 +158,10 @@ export function AgentSetup() {
         </div>
       ))}
       <p className="setup-step">
-        Any other MCP client: run <code>wtc mcp</code> as a stdio server. This needs the global install, so{" "}
-        <code>wtc</code> is on your PATH.
+        Any other client: run <code>wtc mcp</code> over stdio.{" "}
+        <a href="/docs/mcp" className="link">
+          MCP docs
+        </a>
       </p>
     </div>
   );

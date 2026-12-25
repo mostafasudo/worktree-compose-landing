@@ -6,7 +6,7 @@ import { DemoVideo } from "./components/DemoVideo";
 import { InstallBand } from "./components/InstallBand";
 import { Reveal } from "./components/Reveal";
 import { SiteFooter } from "./components/SiteChrome";
-import { FAQ, INSTALL } from "./lib/content";
+import { HOME_FAQ, INSTALL } from "./lib/content";
 import { faqPage, ld } from "./lib/jsonld";
 import { SITE } from "./lib/llms";
 
@@ -106,16 +106,20 @@ export default function Home() {
                 Four agents, four worktrees, no port conflicts
               </h2>
               <p data-reveal style={i(1)}>
-                The whole loop in 46 seconds: four agents in four git worktrees, four Compose stacks on their own
-                ports. Compare them live, promote the winner into main, then clean up.
+                The whole loop in 46 seconds.
               </p>
             </div>
             <DemoVideo />
             <p className="demo-why lead" data-reveal>
-              Run one Docker Compose project in several git worktrees, one per AI coding agent, and they end up
-              on one shared database, where one branch&rsquo;s migration breaks the others, or the second stack hits
-              &ldquo;port is already allocated&rdquo; and container name conflicts. wtc gives every worktree its own
-              database, ports, containers and <code>.env</code>, from the compose file you already have.
+              Without wtc, worktrees break each other&rsquo;s migrations on{" "}
+              <a href="/guides/database-per-git-worktree" className="link">
+                one shared database
+              </a>
+              , or fail with{" "}
+              <a href="/guides/port-is-already-allocated" className="link">
+                &ldquo;port is already allocated&rdquo;
+              </a>
+              .
             </p>
           </div>
         </section>
@@ -127,13 +131,9 @@ export default function Home() {
               No config, no edits to your compose file
             </h2>
             <p data-reveal style={i(1)}>
-              wtc reads the compose file you already have and never edits it. Hardcoded ports and{" "}
-              <code>container_name</code> are remapped at runtime, each worktree gets its own Compose project and
-              database volume, and <code>.env</code> is copied in with its <code>localhost</code> ports pointed at
-              the worktree. A new database starts empty: run your migrations, or use <code>wtc start --seed</code> to
-              copy main&rsquo;s data. Works with Docker Compose v2, Podman, OrbStack, Colima and Kiri.{" "}
+              wtc copies your <code>.env</code> over. Add <code>--seed</code> to copy main&rsquo;s data too.{" "}
               <a href={DOCS} className="link" target="_blank" rel="noopener noreferrer">
-                Every command and option is in the docs.
+                All commands
               </a>
             </p>
           </div>
@@ -167,12 +167,10 @@ export default function Home() {
                 Parallel AI coding agents run their own stacks
               </h2>
               <p data-reveal style={i(1)}>
-                <code>wtc mcp</code> is a built-in MCP server. An agent in a worktree can start its own stack, wait
-                until it is healthy, read its ports, run commands in it and remove it. Setup guides for{" "}
-                <a href="/agents/claude-code" className="link">Claude Code</a>,{" "}
-                <a href="/agents/cursor" className="link">Cursor</a>, <a href="/agents/codex" className="link">Codex</a>,{" "}
-                <a href="/agents/conductor" className="link">Conductor</a> and{" "}
-                <a href="/agents" className="link">more</a>.
+                With the built-in MCP server, each agent starts, checks and removes its own stack.{" "}
+                <a href="/agents" className="link">
+                  Agent guides
+                </a>
               </p>
             </div>
             <div className="agents-grid">
@@ -189,7 +187,7 @@ export default function Home() {
             Questions
           </h2>
           <div className="faq-list">
-            {FAQ.map((f, n) => (
+            {HOME_FAQ.map((f, n) => (
               <details key={f.q} className="faq-item" data-reveal style={i(n % 3)}>
                 <summary>{f.q}</summary>
                 <p>
@@ -212,7 +210,7 @@ export default function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: ld({ "@context": "https://schema.org", "@graph": [faqPage(FAQ, `${SITE}/`)] }),
+          __html: ld({ "@context": "https://schema.org", "@graph": [faqPage(HOME_FAQ, `${SITE}/`)] }),
         }}
       />
     </>

@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import { faqOf, parseBlocks, parseDoc, plain } from "../src/app/lib/markdown.ts";
-import { COMMANDS, FAQ } from "../src/app/lib/content.ts";
+import { COMMANDS, FAQ, HOME_FAQ } from "../src/app/lib/content.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 const SECTIONS = ["guides", "agents", "stacks", "compare", "docs"];
@@ -46,7 +46,7 @@ test("internal links point at pages that exist", () => {
       assert.ok(exists.has(m[1]), `${id} links to ${m[1]}`);
     }
   }
-  for (const f of FAQ) assert.ok(exists.has(f.href), f.href);
+  for (const f of [...FAQ, ...HOME_FAQ]) assert.ok(exists.has(f.href), f.href);
 });
 
 test("nothing tells people to run `npx wtc`, and nothing names what must stay unnamed", () => {
