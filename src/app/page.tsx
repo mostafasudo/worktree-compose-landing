@@ -21,7 +21,7 @@ const i = (n: number) => ({ ["--i" as string]: n }) as CSSProperties;
 const START = [
   ["git worktree add -b feature ../myapp-feature", ""],
   ["cd ../myapp-feature", ""],
-  ["wtc start --wait", "its own database, containers and ports"],
+  ["wtc start --wait", "its own ports, containers and volumes"],
   ["wtc list", "every stack with its URL and ports"],
 ] as const;
 
@@ -74,13 +74,13 @@ export default function Home() {
 
         <h1 className="hero-title">
           <span className="line">
-            <span style={i(0)}>A database</span>
+            <span style={i(0)}>A stack per</span>
           </span>{" "}
           <span className="line">
-            <span style={i(1)}>per worktree.</span>
+            <span style={i(1)}>worktree.</span>
           </span>{" "}
           <span className="hero-sub" data-rise style={i(0)}>
-            Docker Compose for git worktrees, so one branch&rsquo;s migrations don&rsquo;t break the others.
+            Docker Compose for git worktrees, without port conflicts or a shared database.
           </span>
         </h1>
 
@@ -103,19 +103,19 @@ export default function Home() {
           <div className="wrap">
             <div className="demo-head">
               <h2 id="demo-h" className="h-section" data-reveal>
-                Git worktrees split your code, not your database
+                Four agents, four worktrees, no port conflicts
               </h2>
               <p data-reveal style={i(1)}>
-                Every worktree still talks to the same dev database. One branch runs a migration, and the others
-                are on a schema their code doesn&rsquo;t know, often with no error that says why. wtc gives each
-                worktree its own.
+                The whole loop in 46 seconds: four agents in four git worktrees, four Compose stacks on their own
+                ports. Compare them live, promote the winner into main, then clean up.
               </p>
             </div>
             <DemoVideo />
             <p className="demo-why lead" data-reveal>
-              Run one Docker Compose project in several git worktrees, one per AI coding agent, each with its own
-              database, containers, ports and <code>.env</code>, from the compose file you already have. No more
-              &ldquo;port is already allocated&rdquo; or container name conflicts either.
+              Run one Docker Compose project in several git worktrees, one per AI coding agent, and the second
+              stack hits &ldquo;port is already allocated&rdquo; and container name conflicts, or shares the first
+              one&rsquo;s database, where one branch&rsquo;s migration breaks the other. wtc gives every worktree its
+              own ports, containers, database and <code>.env</code>, from the compose file you already have.
             </p>
           </div>
         </section>
@@ -127,11 +127,11 @@ export default function Home() {
               No config, no edits to your compose file
             </h2>
             <p data-reveal style={i(1)}>
-              Each worktree gets its own Compose project and database volume, and its <code>.env</code> points at
-              them, so a migration you run there stays there. A new
-              database starts empty: run your migrations, or use <code>wtc start --seed</code> to begin with a copy
-              of main&rsquo;s data. Hardcoded ports and <code>container_name</code> are remapped at runtime. Works
-              with Docker Compose v2, Podman, OrbStack, Colima and Kiri.{" "}
+              wtc reads the compose file you already have and never edits it. Hardcoded ports and{" "}
+              <code>container_name</code> are remapped at runtime, each worktree gets its own Compose project and
+              database volume, and <code>.env</code> is copied in with its <code>localhost</code> ports pointed at
+              the worktree. A new database starts empty: run your migrations, or use <code>wtc start --seed</code> to
+              copy main&rsquo;s data. Works with Docker Compose v2, Podman, OrbStack, Colima and Kiri.{" "}
               <a href={DOCS} className="link" target="_blank" rel="noopener noreferrer">
                 Every command and option is in the docs.
               </a>

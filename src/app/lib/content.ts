@@ -116,18 +116,6 @@ export type Faq = { q: string; a: string; href: string; more: string };
  */
 export const FAQ: Faq[] = [
   {
-    q: "Can each git worktree have its own database?",
-    a: "Yes, when the database is in your compose file. Each worktree's stack runs as its own Compose project, so its Postgres, MySQL or Redis gets its own volume, and localhost URLs in its .env point at its own ports. A migration run in one worktree stays there. A database outside your compose file, or a volume with a fixed name, is still shared.",
-    href: "/guides/database-per-git-worktree",
-    more: "One database per worktree",
-  },
-  {
-    q: "Do I have to run my migrations in every worktree?",
-    a: "Once per worktree, because a new database starts empty and wtc doesn't run migrations for you. If your compose file already runs them on start, nothing changes. To skip most of it, wtc start --seed (or seedVolumes in .wtcrc.json) copies the main checkout's volumes into a new stack, so only that branch's own migrations are left.",
-    href: "/guides/database-per-git-worktree",
-    more: "Starting from main's data",
-  },
-  {
     q: "How do I run Docker Compose in several git worktrees at once?",
     a: "Give each worktree its own Compose project name and its own host ports. worktree-compose does both from the compose file you already have: run wtc start inside a worktree and it gets free host ports, its own containers, networks and volumes, and its own env files, next to every other worktree's stack.",
     href: "/guides/git-worktree-docker-compose",
@@ -138,6 +126,12 @@ export const FAQ: Faq[] = [
     a: "Both checkouts publish the same host port, such as 5432:5432, and only one process can bind it. wtc gives every worktree free host ports and keeps them, and remaps hardcoded ports at runtime without editing the compose file (Docker Compose 2.24.4 or newer).",
     href: "/guides/port-is-already-allocated",
     more: "Fixing port is already allocated",
+  },
+  {
+    q: "Can each git worktree have its own database?",
+    a: "Yes. Each worktree's stack runs as its own Compose project, so its Postgres, MySQL or Redis gets its own named volume, and localhost URLs in its .env point at its own ports. seedVolumes copies the main checkout's data into a new stack once, if you want to start from it.",
+    href: "/guides/database-per-git-worktree",
+    more: "One database per worktree",
   },
   {
     q: "How do I get my .env files into a new git worktree?",

@@ -1,6 +1,6 @@
 # worktree-compose (wtc): a Docker Compose stack per git worktree
 
-> A database per worktree: Docker Compose for git worktrees, so one branch's migrations don't break the others. Run one Docker Compose project in several git worktrees, one per AI coding agent, each with its own database, containers, ports and .env, from the compose file you already have.
+> Docker Compose for git worktrees, without port conflicts or a shared database. Run one Docker Compose project in several git worktrees, one per AI coding agent, and the second stack hits "port is already allocated" and container name conflicts, or shares the first one's database, where one branch's migration breaks the other. wtc gives every worktree its own ports, containers, database and .env, from the compose file you already have.
 
 Source: https://www.worktree-compose.com/
 
@@ -8,39 +8,25 @@ Source: https://www.worktree-compose.com/
 npm install -g worktree-compose
 git worktree add -b feature ../myapp-feature
 cd ../myapp-feature
-wtc start --wait   # its own database, containers and ports
+wtc start --wait   # its own ports, containers and volumes
 wtc list           # every stack with its URL and ports
 ```
 
 Without installing: `npx worktree-compose start --wait`. Never `npx wtc`: an unrelated npm package has that name.
 
-## Git worktrees split your code, not your database
+## Four agents, four worktrees, no port conflicts
 
-Every worktree still talks to the same dev database. One branch runs a migration, and the others are on a schema their code doesn't know, often with no error that says why. wtc gives each worktree its own. No more "port is already allocated" or container name conflicts either.
-
-The demo shows the whole loop in 34 seconds: four agents in four git worktrees, each with its own Compose stack. Compare them live, promote the winner into main with `wtc promote`, then clean up with `wtc clean`.
+The demo shows the whole loop in 46 seconds: four agents in four git worktrees, four Compose stacks on their own ports. Compare them live, promote the winner into main with `wtc promote`, then clean up with `wtc clean`.
 
 ## No config, no edits to your compose file
 
-Each worktree gets its own Compose project and database volume, and its `.env` points at them, so a migration you run there stays there. A new database starts empty: run your migrations, or use `wtc start --seed` to begin with a copy of main's data. Hardcoded ports and `container_name` are remapped at runtime. Works with Docker Compose v2, Podman, OrbStack, Colima and Kiri. Every command: https://www.worktree-compose.com/docs
+wtc reads the compose file you already have and never edits it. Hardcoded ports and `container_name` are remapped at runtime, each worktree gets its own Compose project and database volume, and `.env` is copied in with its `localhost` ports pointed at the worktree. A new database starts empty: run your migrations, or use `wtc start --seed` to copy main's data. Works with Docker Compose v2, Podman, OrbStack, Colima and Kiri. Every command: https://www.worktree-compose.com/docs
 
 ## Parallel AI coding agents run their own stacks
 
 `wtc mcp` is a built-in MCP server. An agent in a worktree can start its own stack, wait until it is healthy, read its ports, run commands in it and remove it. Setup guides: https://www.worktree-compose.com/agents
 
 ## Questions
-
-### Can each git worktree have its own database?
-
-Yes, when the database is in your compose file. Each worktree's stack runs as its own Compose project, so its Postgres, MySQL or Redis gets its own volume, and localhost URLs in its .env point at its own ports. A migration run in one worktree stays there. A database outside your compose file, or a volume with a fixed name, is still shared.
-
-More: https://www.worktree-compose.com/guides/database-per-git-worktree
-
-### Do I have to run my migrations in every worktree?
-
-Once per worktree, because a new database starts empty and wtc doesn't run migrations for you. If your compose file already runs them on start, nothing changes. To skip most of it, wtc start --seed (or seedVolumes in .wtcrc.json) copies the main checkout's volumes into a new stack, so only that branch's own migrations are left.
-
-More: https://www.worktree-compose.com/guides/database-per-git-worktree
 
 ### How do I run Docker Compose in several git worktrees at once?
 
@@ -53,6 +39,12 @@ More: https://www.worktree-compose.com/guides/git-worktree-docker-compose
 Both checkouts publish the same host port, such as 5432:5432, and only one process can bind it. wtc gives every worktree free host ports and keeps them, and remaps hardcoded ports at runtime without editing the compose file (Docker Compose 2.24.4 or newer).
 
 More: https://www.worktree-compose.com/guides/port-is-already-allocated
+
+### Can each git worktree have its own database?
+
+Yes. Each worktree's stack runs as its own Compose project, so its Postgres, MySQL or Redis gets its own named volume, and localhost URLs in its .env point at its own ports. seedVolumes copies the main checkout's data into a new stack once, if you want to start from it.
+
+More: https://www.worktree-compose.com/guides/database-per-git-worktree
 
 ### How do I get my .env files into a new git worktree?
 
