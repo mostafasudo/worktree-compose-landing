@@ -91,7 +91,7 @@ Started inside a worktree, the server's tools act on that worktree's stack:
 4. `wtc_logs` shows why a service failed.
 5. `wtc_down` removes the stack and its volumes when the work is done.
 
-`wtc_down`, `wtc_clean`, `wtc_promote` and `wtc_prune` are marked destructive, so Claude Code can ask before running them. More in the [MCP docs](/docs/mcp) and [parallel AI coding agents](/guides/parallel-ai-coding-agents).
+`wtc_exec`, `wtc_stop`, `wtc_restart`, `wtc_down`, `wtc_clean`, `wtc_promote` and `wtc_prune` are marked destructive, so Claude Code can ask before running them. More in the [MCP docs](/docs/mcp) and [parallel AI coding agents](/guides/parallel-ai-coding-agents).
 
 ## When Claude Code removes the worktree
 

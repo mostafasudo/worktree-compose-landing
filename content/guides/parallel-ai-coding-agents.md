@@ -71,7 +71,7 @@ wtc clean
 - `wtc_logs`: the end of a stack's logs;
 - `wtc_down`: remove the stack when the work is done.
 
-There are also `wtc_stop`, `wtc_restart`, `wtc_promote`, `wtc_clean`, `wtc_prune` and `wtc_doctor`. `wtc_down`, `wtc_promote`, `wtc_clean` and `wtc_prune` are marked destructive, so clients can ask before running them.
+There are also `wtc_stop`, `wtc_restart`, `wtc_promote`, `wtc_clean`, `wtc_prune` and `wtc_doctor`. `wtc_exec`, `wtc_stop`, `wtc_restart`, `wtc_down`, `wtc_promote`, `wtc_clean` and `wtc_prune` are marked destructive, so clients can ask before running them.
 
 Register it in Claude Code for every project:
 

@@ -42,7 +42,7 @@ The same goes for a fixed `container_name` in the compose file: `wtc` drops it a
 
 ## In the MCP server
 
-The MCP tool `wtc_exec` takes `service`, `command` (an array of strings), `worktree` and `timeoutSeconds` (default 600). It runs `compose exec` with no TTY and returns the exit code and the end of the output. There is no shell, so for pipes pass `["sh", "-c", "..."]`. It changes only the worktree's own stack, and a non-zero exit comes back as `isError`. See [wtc mcp](/docs/mcp).
+The MCP tool `wtc_exec` takes `service`, `command` (an array of strings), `worktree` and `timeoutSeconds` (default 600). It runs `compose exec` with no TTY and returns the exit code and the end of the output. There is no shell, so for pipes pass `["sh", "-c", "..."]`. The command can delete data in the container, so the tool is marked destructive and clients can ask before running it. A non-zero exit comes back as `isError`. See [wtc mcp](/docs/mcp).
 
 ## Related commands
 
