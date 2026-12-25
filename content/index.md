@@ -1,6 +1,6 @@
 # worktree-compose (wtc): a Docker Compose stack per git worktree
 
-> Docker Compose for git worktrees, without port conflicts. Run one Docker Compose project in several git worktrees, one per AI coding agent, and they end up on one shared database, where one branch's migration breaks the others, or the second stack hits "port is already allocated" and container name conflicts. wtc gives every worktree its own database, ports, containers and .env, from the compose file you already have.
+> Docker Compose for git worktrees, without port or database conflicts. Run one Docker Compose project in several git worktrees, one per AI coding agent, and they end up on one shared database, where one branch's migration breaks the others, or the second stack hits "port is already allocated" and container name conflicts. wtc gives every worktree its own database, ports, containers and .env, from the compose file you already have.
 
 Source: https://www.worktree-compose.com/
 

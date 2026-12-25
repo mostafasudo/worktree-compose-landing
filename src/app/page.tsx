@@ -80,7 +80,7 @@ export default function Home() {
             <span style={i(1)}>worktree.</span>
           </span>{" "}
           <span className="hero-sub" data-rise style={i(0)}>
-            Docker Compose for git worktrees, without port conflicts.
+            Docker Compose for git worktrees, without port or database conflicts.
           </span>
         </h1>
 
