@@ -43,9 +43,9 @@ const html = `<!doctype html>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 3v13"/><circle cx="7" cy="19" r="2.6"/><circle cx="17" cy="6" r="2.6"/><path d="M17 8.6a9 9 0 0 1-8 9.6"/></svg>
     worktree-compose
   </div>
-  <h1><span>A stack per</span><span>worktree.</span></h1>
+  <h1><span>A database</span><span>per worktree.</span></h1>
   <div class="foot">
-    <p>Zero-config Docker Compose isolation for git worktrees: its own ports, containers and volumes.</p>
+    <p>Docker Compose for git worktrees, so one branch&rsquo;s migrations don&rsquo;t break the others.</p>
     <div class="install"><span class="d">$</span>${INSTALL}</div>
   </div>
 </body></html>`;

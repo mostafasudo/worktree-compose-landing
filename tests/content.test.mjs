@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
-import { CLAUDE_MCP_ADD, COMMANDS, INSTALL, MCP_TOOLS } from "../src/app/lib/content.ts";
+import { CLAUDE_MCP_ADD, COMMANDS, FAQ, INSTALL, MCP_TOOLS } from "../src/app/lib/content.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
@@ -130,11 +130,22 @@ test("the first screen stays short, and the search wording stays on the page as 
   const page = read("src/app/page.tsx").replace(/\s+/g, " ");
   const hero = page.slice(page.indexOf('<header className="hero">'), page.indexOf("</header>"));
   const h1 = hero.slice(hero.indexOf("<h1"), hero.indexOf("</h1>"));
-  assert.match(h1, /A stack per/);
-  assert.match(h1, /Docker Compose for git worktrees, without port conflicts\./);
+  assert.match(h1, /A database<.*per worktree\./);
+  assert.match(h1, /Docker Compose for git worktrees, so one branch&rsquo;s migrations don&rsquo;t break the others\./);
   assert.doesNotMatch(hero, /className="lead"/);
   const body = page.slice(page.indexOf('<main id="main">'));
   for (const words of ["Run one Docker Compose project in several git worktrees", "port is already allocated", "one per AI coding agent"]) {
     assert.ok(body.includes(words), words);
   }
+});
+
+test("the shared database comes before ports, and the page says a new database starts empty", () => {
+  const page = read("src/app/page.tsx").replace(/\s+/g, " ");
+  const main = page.slice(page.indexOf('<header className="hero">'));
+  assert.ok(main.indexOf("migration") < main.search(/\bports?\b/), "ports are named before migrations");
+  assert.match(page, /A new database starts empty/);
+  assert.match(page, /wtc start --seed/);
+  assert.match(FAQ[0].q, /own database/);
+  assert.match(FAQ[0].a, /outside your compose file, or a volume with a fixed name, is still shared/);
+  assert.match(FAQ[1].a, /wtc doesn't run migrations for you/);
 });

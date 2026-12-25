@@ -7,7 +7,7 @@ const FONTS = // taste-skill-ignore
   "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap";
 const TITLE = "worktree-compose (wtc): a Docker Compose stack per git worktree";
 const DESCRIPTION =
-  "Zero-config Docker Compose isolation for git worktrees. wtc reads your docker-compose.yml and gives every worktree its own ports, containers and volumes, with stable identities, monorepo env files, Podman, OrbStack and Kiri support, and an MCP server for AI agents.";
+  "Docker Compose for git worktrees: every worktree gets its own database, so one branch's migrations don't break the others, plus its own ports and containers. Zero config, from the compose file you already have, with an MCP server for AI agents.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.worktree-compose.com"),
@@ -19,6 +19,8 @@ export const metadata: Metadata = {
   keywords: [
     "git worktree",
     "docker compose",
+    "database per git worktree",
+    "database migrations",
     "port isolation",
     "parallel development",
     "AI agents",
@@ -32,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "worktree-compose (wtc)",
     description:
-      "A Docker Compose stack per git worktree: its own ports, containers and volumes, from the compose file you already have.",
+      "A database per git worktree, so one branch's migrations don't break the others. Its own Docker Compose stack, from the compose file you already have.",
     url: "/",
     siteName: "worktree-compose",
     type: "website",
@@ -41,7 +43,7 @@ export const metadata: Metadata = {
         url: "/wtc-poster.png",
         width: 1920,
         height: 1080,
-        alt: "worktree-compose: zero-config Docker Compose isolation for git worktrees",
+        alt: "worktree-compose: a database per worktree, with Docker Compose for git worktrees",
       },
     ],
   },
@@ -49,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "worktree-compose (wtc)",
     description:
-      "A Docker Compose stack per git worktree: its own ports, containers and volumes, zero config.",
+      "A database per git worktree, so one branch's migrations don't break the others. Its own Docker Compose stack, zero config.",
     images: ["/wtc-poster.png"],
     creator: "@mostafasudo",
   },

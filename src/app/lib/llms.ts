@@ -13,7 +13,7 @@ export const DOCS_RAW = `${RAW}/docs/README.md`;
 export const MCP_NAME = "io.github.mostafasudo/worktree-compose";
 
 export const SUMMARY =
-  "Zero-config Docker Compose isolation for git worktrees. wtc reads the repo's existing docker-compose.yml or compose.yaml and gives every git worktree its own Compose stack: unique host ports, separate containers, networks and volumes, so several AI coding agents or developers can run the full app side by side on one repo.";
+  "Zero-config Docker Compose isolation for git worktrees. wtc reads the repo's existing docker-compose.yml or compose.yaml and gives every git worktree its own Compose stack: its own database, containers, networks, volumes and host ports. A migration run in one worktree does not touch the others, and several AI coding agents or developers can run the full app side by side on one repo.";
 
 export type PageRef = { section: string; slug: string; title: string; description: string };
 
@@ -45,7 +45,7 @@ export function buildLlmsTxt({
 
 Install with \`${install}\`, then run \`wtc <command>\`. Never run \`npx wtc\`: an unrelated npm package is named \`wtc\`. Without a global install, use \`npx worktree-compose <command>\`.
 
-Use it when parallel worktrees of one repo fight over a single Docker Compose setup: port conflicts, a shared database or cache, colliding container names. Hardcoded host ports, \`container_name\` and fixed subnets are remapped at runtime; the compose file and every other tracked file are never edited. Each stack keeps its host ports, untracked env files and bind-mounted certificates are copied into the worktree, and \`localhost:<port>\` env values follow the worktree's ports. Works with Docker Compose v2, Podman, OrbStack, Colima and Kiri. Requires Node.js 20 or newer. MIT licensed.
+Use it when parallel worktrees of one repo share one dev database, so a migration on one branch breaks the others, or fight over a single Docker Compose setup: a shared cache, port conflicts, colliding container names. The database has to run in the compose file; one outside it stays shared. A new worktree database starts empty and wtc runs no migrations itself: run them with \`wtc exec\`, or copy the main checkout's volumes with \`wtc start --seed\`. Hardcoded host ports, \`container_name\` and fixed subnets are remapped at runtime; the compose file and every other tracked file are never edited. Each stack keeps its host ports, untracked env files and bind-mounted certificates are copied into the worktree, and \`localhost:<port>\` env values follow the worktree's ports. Works with Docker Compose v2, Podman, OrbStack, Colima and Kiri. Requires Node.js 20 or newer. MIT licensed.
 
 Everyday loop, from inside a worktree (a command without a worktree acts on the one it runs in):
 
