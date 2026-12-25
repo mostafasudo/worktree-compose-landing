@@ -80,7 +80,7 @@ export default function Home() {
             <span style={i(1)}>worktree.</span>
           </span>{" "}
           <span className="hero-sub" data-rise style={i(0)}>
-            Docker Compose for git worktrees, without port conflicts or a shared database.
+            Docker Compose for git worktrees, without port conflicts.
           </span>
         </h1>
 
@@ -112,10 +112,10 @@ export default function Home() {
             </div>
             <DemoVideo />
             <p className="demo-why lead" data-reveal>
-              Run one Docker Compose project in several git worktrees, one per AI coding agent, and the second
-              stack hits &ldquo;port is already allocated&rdquo; and container name conflicts, or shares the first
-              one&rsquo;s database, where one branch&rsquo;s migration breaks the other. wtc gives every worktree its
-              own ports, containers, database and <code>.env</code>, from the compose file you already have.
+              Run one Docker Compose project in several git worktrees, one per AI coding agent, and they end up
+              on one shared database, where one branch&rsquo;s migration breaks the others, or the second stack hits
+              &ldquo;port is already allocated&rdquo; and container name conflicts. wtc gives every worktree its own
+              database, ports, containers and <code>.env</code>, from the compose file you already have.
             </p>
           </div>
         </section>

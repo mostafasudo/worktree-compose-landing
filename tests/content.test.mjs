@@ -131,7 +131,7 @@ test("the first screen stays short, and the search wording stays on the page as 
   const hero = page.slice(page.indexOf('<header className="hero">'), page.indexOf("</header>"));
   const h1 = hero.slice(hero.indexOf("<h1"), hero.indexOf("</h1>"));
   assert.match(h1, /A stack per/);
-  assert.match(h1, /Docker Compose for git worktrees, without port conflicts or a shared database\./);
+  assert.match(h1, /Docker Compose for git worktrees, without port conflicts\./);
   assert.doesNotMatch(hero, /className="lead"/);
   const body = page.slice(page.indexOf('<main id="main">'));
   for (const words of ["Run one Docker Compose project in several git worktrees", "port is already allocated", "one per AI coding agent"]) {
